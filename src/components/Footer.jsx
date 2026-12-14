@@ -26,7 +26,7 @@ export default function Footer({ onNavigate, onOpenContact }) {
     <footer className="bg-[#05060A] border-t border-white/10 text-slate-300 relative select-none overflow-hidden">
       {/* Pre-Footer Consultation Banner */}
       <div className="border-b border-white/10 bg-[#07080D] relative z-10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-12">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div className="space-y-2 max-w-2xl">
               <div className="text-xs font-medium text-[#FF7A00]">
@@ -65,7 +65,7 @@ export default function Footer({ onNavigate, onOpenContact }) {
       </div>
 
       {/* Main Footer Directory */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-16 relative z-10">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-16 relative z-10">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
           <div className="lg:col-span-5 space-y-5">
             <Logo size="large" showSubtext={false} onClick={() => navTo('home')} />

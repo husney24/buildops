@@ -47,7 +47,7 @@ export default function HomePage({
 
       {/* Redesigned Primary Partnership CTA Showcase */}
       <section className="py-16 md:py-20 bg-[#080A10] border-t border-white/5 relative overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="relative rounded-[8px] bg-[#0B0E17] border border-white/15 overflow-hidden">
             {/* Subtle top accent hairline + warm corner glow */}
             <div className="h-[2px] w-full bg-gradient-to-r from-[#FF5E2B] via-[#FF7A00] to-transparent" />

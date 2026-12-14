@@ -161,7 +161,7 @@ export default function Navbar({ currentPage, onNavigate, onOpenContact }) {
           ? 'bg-[#07080B]/95 backdrop-blur-2xl border-b border-white/[0.07] shadow-[0_1px_0_rgba(255,255,255,0.03)]'
           : 'bg-transparent'
       }`}>
-        <div className="max-w-[1280px] mx-auto px-5 sm:px-8 h-[62px] flex items-center justify-between gap-6">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-[62px] flex items-center justify-between gap-6">
           <div className="shrink-0">
             <Logo size="default" showSubtext={false} onClick={() => go('home')} />
           </div>

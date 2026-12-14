@@ -20,7 +20,7 @@ export default function GlobalPresence() {
 
   return (
     <section id="leadership" className="py-20 md:py-28 bg-[#07080B] border-t border-white/5 relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
 
         <div className="border-b border-white/10 pb-6 mb-12">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">

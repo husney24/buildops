@@ -38,7 +38,7 @@ export default function ServiceDetailPage({ serviceId, onBack, onOpenContact, on
 
   return (
     <div className="pt-28 pb-24 bg-[#07080B] text-slate-100 min-h-screen">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* Simple Breadcrumb */}
         <div className="flex items-center justify-between border-b border-white/10 pb-4 mb-8 text-xs">
