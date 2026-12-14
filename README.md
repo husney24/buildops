@@ -1,46 +1,35 @@
-# BUILDOPS TECH // Growth, Technology & Operations Partner
+# BuildOpsTech — Digital Technology, Software, AI & Growth Partner
 
-> Website & platform codebase for [buildopstech.com](https://buildopstech.com).
-> Built with **React + Vite**, **Tailwind CSS**, **Lucide Icons**, and an authenticated PHP SMTP enquiry handler.
+Production platform repository for [https://buildopstech.com/](https://buildopstech.com/).
+Built with **React + Vite**, **Tailwind CSS**, **Lucide Icons**, **Hostinger Apache `.htaccess`**, and an authenticated TLS SMTP PHP inquiry handler.
 
 ---
 
-### Positioning & Core Capabilities
-BuildOps Tech partners with growing organizations to build, improve, automate, manage, maintain, and scale their operations across four clear categories:
-
-1. **Build & Infrastructure**
-   - Web Platforms & Applications
-   - Mobile Application Development
-   - Managed Cloud & Hosting
-2. **Growth, Marketing & Brand**
-   - Digital Marketing & Lead Funnels
-   - Search Engine Optimization (SEO)
-   - Branding & Visual Identity
-3. **Automation, Management & Advisory**
-   - AI & Workflow Automation
-   - Business & Operations Management
-   - Technology & Growth Consulting
-4. **Maintenance, Support & Security**
-   - Proactive Maintenance & Optimization
-   - Dedicated Ongoing Support
-   - Security & Data Protection
+### Core Service Architecture (Categories A–G)
+- **A. Web & Software Development** (Business sites, corporate portals, web apps, e-commerce, SaaS, custom software, redesigns, APIs)
+- **B. Mobile Application Development** (Android, iOS, Cross-Platform, React Native, Mobile UI/UX, App Maintenance)
+- **C. UI/UX, Branding & Creative** (UI/UX, web/mobile/dashboard design, brand identity, logo design, design systems)
+- **D. Digital Marketing & Growth** (SEO, technical & local SEO, content strategy, social management, ads, CRO, analytics)
+- **E. AI & Business Automation** (AI integrations, chatbots, workflow & CRM automation, AI tools, third-party APIs)
+- **F. Infrastructure & Technology Management** (Cloud deployment, hosting, server config, website security, databases, backups, speed)
+- **G. Ongoing Digital Management** (Website/app management, technical support, SEO/marketing care, security updates, continuous improvements)
 
 ---
 
 ### Key Platform Features
-- **Four-Pillar Service Architecture**: Clear categories linking directly to 12 dedicated individual service pages.
-- **Consultation-Driven Enquiries**: Business-needs enquiry form ([`ContactSection.jsx`](src/components/ContactSection.jsx)) connected to [`public/api/contact.php`](public/api/contact.php) using authenticated TLS SMTP delivery (`Reply-To`, RFC `Message-ID`, honeypot filtering).
-- **Solution Blueprints**: Architectural showcases detailing business bottlenecks, solutions, and long-term outcomes.
-- **Consultation & Needs Planner**: Interactive scope selector that pre-fills consultation briefs cleanly.
+- **Technical SEO & Structured Data**: Route-level titles, canonical URLs (`https://buildopstech.com/`), Open Graph / Twitter metadata, XML sitemap generator (`scripts/generate-sitemap.mjs`), `robots.txt`, and dynamic JSON-LD (`Organization`, `WebSite`, `Service`, `BreadcrumbList`, `Article`, `FAQPage`).
+- **Editorial Blog & Concept Blueprints**: Resource hub (`/blog`) and transparently labeled concept blueprints (`/portfolio`).
+- **Hardened Contact Handler (`public/api/contact.php`)**: Origin validation, file-backed IP rate limiting (`429`), honeypot trap, field validation, TLS SMTP delivery to `founders@buildopstech.com`, and private credentials via `public/api/mail-config.php` (gitignored).
+- **Hostinger Production Config (`public/.htaccess`)**: HTTPS + non-www 301 canonical enforcement, HTTP security headers, static asset caching, and SPA fallback routing.
 
 ---
 
-### Quick Start
+### Build & Deployment (Hostinger)
 
 ```bash
 npm install
-npm run dev
 npm run build
 ```
 
-> Copy `public/api/mail-config.example.php` to `public/api/mail-config.php` and configure your mailbox credentials before deploying `dist/`. (`public/api/mail-config.php` is excluded via `.gitignore`.)
+1. Ensure `public/api/mail-config.php` exists with your live Hostinger SMTP mailbox password (copied from `public/api/mail-config.example.php`).
+2. Upload the contents of `dist/` (including `.htaccess`, `sitemap.xml`, `robots.txt`, `og-image.jpg`, `assets/`, `images/`, and `api/`) to your Hostinger `public_html/` directory without overwriting existing backups until verified.

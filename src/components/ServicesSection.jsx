@@ -3,122 +3,136 @@ import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { serviceCategories, servicesData } from '../data/siteData';
 
 export default function ServicesSection({ onOpenContact, onNavigateService, onNavigate }) {
-  const categorySummaries = {
-    build: 'Everything needed to design, launch, and host reliable digital products and platforms.',
-    growth: 'Clear positioning, search visibility, and campaigns that bring consistent customer enquiries.',
-    operations: 'Smart automation, organized CRM operations, and clear guidance to run and scale smoothly.',
-    care: 'Proactive upkeep, security hardening, and direct team support long after systems go live.'
+  const handleCategoryLink = (e, catId) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    if (onNavigate) onNavigate('services', catId);
+  };
+
+  const handleServiceLink = (e, srvId) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    if (onNavigateService) onNavigateService(srvId);
   };
 
   return (
-    <section id="services" className="py-20 md:py-28 bg-[#07080B] border-t border-white/5 relative">
+    <section id="services" className="py-20 md:py-24 bg-[#07080B] border-t border-white/5">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
-
-        {/* Calm Editorial Header */}
-        <div className="border-b border-white/10 pb-8 mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6">
+        {/* Header */}
+        <div className="border-b border-white/10 pb-8 mb-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="space-y-2 max-w-2xl">
-            <div className="text-xs font-medium text-slate-400">
-              Services &amp; Capabilities
+            <div className="text-xs font-semibold text-[#FF7A00] uppercase tracking-wider">
+              Services Overview
             </div>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight font-heading">
-              Everything Your Business Needs in Four Clear Pillars
+              Seven Clear Service Disciplines
             </h2>
           </div>
 
-          <div className="space-y-3 max-w-sm">
+          <div className="space-y-3 max-w-md">
             <p className="text-sm text-slate-300 leading-relaxed font-normal">
-              Simple, structured, and easy to explore. Select any service below to view its dedicated details page.
+              Hire BuildOpsTech for a single service, a multi-discipline project, or continuous Ongoing Digital Management.
             </p>
-            <button
-              onClick={() => onNavigate && onNavigate('services', 'all')}
+            <a
+              href="/services"
+              onClick={(e) => handleCategoryLink(e, 'all')}
               className="text-xs font-semibold text-[#FF7A00] hover:text-white transition-colors inline-flex items-center gap-1.5"
             >
-              <span>Browse Full Services Directory</span>
+              <span>Explore Full Services Directory</span>
               <ArrowRight className="w-3.5 h-3.5" />
-            </button>
+            </a>
           </div>
         </div>
 
-        {/* Clean 2x2 Category Chapters Grid (Zero Icon Boxes, Zero Badges) */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-10">
-          {serviceCategories.map((cat, idx) => {
-            const items = servicesData.filter(s => s.category === cat.id);
-            const num = `0${idx + 1}`;
+        {/* Categories A-F 2-Column Structured Directory + G Full-Width Highlight */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+          {serviceCategories.map((cat) => {
+            const items = servicesData.filter((s) => s.category === cat.id);
+            const isProminent = Boolean(cat.prominent);
 
             return (
               <div
                 key={cat.id}
-                className="rounded-[8px] bg-[#0A0D15] border border-white/10 hover:border-white/20 transition-colors overflow-hidden flex flex-col justify-between"
+                className={`rounded-[8px] border transition-colors overflow-hidden flex flex-col justify-between ${
+                  isProminent
+                    ? 'lg:col-span-2 bg-[#0D111C] border-[#FF5E2B]/40'
+                    : 'bg-[#0A0D15] border-white/10 hover:border-white/20'
+                }`}
               >
                 <div>
-                  <div className="p-6 sm:p-7 border-b border-white/10 space-y-2">
-                    <div className="text-xs font-semibold text-[#FF7A00]">
-                      {num} · {cat.shortName}
+                  <div className="p-6 sm:p-7 border-b border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div className="space-y-1.5">
+                      <div className="text-xs font-bold text-[#FF7A00] uppercase tracking-wider">
+                        Category {cat.code} {isProminent ? '· Featured Partnership' : ''}
+                      </div>
+                      <h3 className="text-xl sm:text-2xl font-black text-white font-heading tracking-tight">
+                        {cat.name}
+                      </h3>
+                      <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-normal max-w-2xl">
+                        {cat.description}
+                      </p>
                     </div>
-                    <h3 className="text-xl sm:text-2xl font-black text-white font-heading tracking-tight">
-                      {cat.name}
-                    </h3>
-                    <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-normal">
-                      {categorySummaries[cat.id]}
-                    </p>
+
+                    <a
+                      href={`/services/${cat.id}`}
+                      onClick={(e) => handleCategoryLink(e, cat.id)}
+                      className="text-xs font-semibold text-white hover:text-[#FF7A00] transition-colors inline-flex items-center gap-1.5 shrink-0"
+                    >
+                      <span>View {cat.shortName}</span>
+                      <ArrowUpRight className="w-3.5 h-3.5 text-[#FF7A00]" />
+                    </a>
                   </div>
 
-                  {/* Clean Services List */}
-                  <div className="divide-y divide-white/[0.06]">
+                  {/* Clean Services Links + Sub-Capabilities */}
+                  <div className={`divide-y divide-white/[0.06] ${isProminent ? 'grid grid-cols-1 lg:grid-cols-2 lg:divide-y-0 lg:divide-x' : ''}`}>
                     {items.map((service) => (
-                      <button
+                      <a
                         key={service.id}
-                        onClick={() => onNavigateService && onNavigateService(service.id)}
-                        className="w-full px-6 sm:px-7 py-4 text-left hover:bg-white/[0.03] transition-colors flex items-center justify-between gap-4 group"
+                        href={`/service/${service.id}`}
+                        onClick={(e) => handleServiceLink(e, service.id)}
+                        className="w-full px-6 sm:px-7 py-4 text-left hover:bg-white/[0.03] transition-colors flex items-start justify-between gap-4 group block"
                       >
-                        <div className="min-w-0">
+                        <div className="min-w-0 space-y-1">
                           <div className="text-sm font-bold text-white group-hover:text-[#FF7A00] transition-colors font-heading">
                             {service.title}
                           </div>
-                          <div className="text-xs text-slate-400 mt-0.5 leading-relaxed line-clamp-1">
-                            {service.tagline}
+                          <div className="text-xs text-slate-400 leading-relaxed">
+                            {service.subServices.join(' · ')}
                           </div>
                         </div>
-                        <ArrowUpRight className="w-4 h-4 text-slate-500 group-hover:text-[#FF5E2B] transition-colors shrink-0" />
-                      </button>
+                        <ArrowUpRight className="w-4 h-4 text-slate-500 group-hover:text-[#FF5E2B] transition-colors shrink-0 mt-1" />
+                      </a>
                     ))}
                   </div>
-                </div>
-
-                <div className="px-6 sm:px-7 py-3.5 bg-white/[0.015] border-t border-white/10 flex items-center justify-between text-xs">
-                  <button
-                    onClick={() => onNavigate && onNavigate('services', cat.id)}
-                    className="text-slate-300 hover:text-white font-medium transition-colors flex items-center gap-1.5"
-                  >
-                    <span>View {cat.shortName}</span>
-                    <ArrowRight className="w-3.5 h-3.5 text-[#FF7A00]" />
-                  </button>
-                  <span className="text-slate-500">Scoped via consultation</span>
                 </div>
               </div>
             );
           })}
         </div>
 
-        {/* Clean Consultation Strip */}
+        {/* Direct CTA Strip */}
         <div className="rounded-[8px] bg-[#0A0D15] border border-white/10 p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <div className="text-sm font-bold text-white font-heading">
-              Not sure where to begin?
+              Need help deciding between a single service or ongoing management?
             </div>
             <p className="text-xs text-slate-400 mt-0.5">
-              Share your business goals and we will recommend a clear starting plan during an initial consultation.
+              Tell us what you are trying to solve and we will recommend a clear, practical path during an initial consultation.
             </p>
           </div>
-          <button
-            onClick={onOpenContact}
-            className="px-5 py-2.5 rounded-[5px] bg-[#FF5E2B] hover:bg-[#ff6e3d] text-white font-semibold text-xs whitespace-nowrap transition-colors flex items-center justify-center gap-1.5 shrink-0"
+          <a
+            href="/contact"
+            onClick={(e) => {
+              if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+              e.preventDefault();
+              if (onOpenContact) onOpenContact();
+            }}
+            className="px-5 py-2.5 rounded-[5px] bg-[#FF5E2B] hover:bg-[#ff6e3d] text-white font-semibold text-xs whitespace-nowrap transition-colors inline-flex items-center justify-center gap-1.5 shrink-0"
           >
-            <span>Request Consultation</span>
+            <span>Request a Consultation</span>
             <ArrowRight className="w-3.5 h-3.5" />
-          </button>
+          </a>
         </div>
-
       </div>
     </section>
   );

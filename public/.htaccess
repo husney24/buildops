@@ -2,16 +2,27 @@
   RewriteEngine On
   RewriteBase /
 
+  # Enforce canonical HTTPS and non-www on production domain (skip local dev hosts)
+  RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1)(:[0-9]+)?$ [NC]
+  RewriteCond %{HTTPS} off [OR]
+  RewriteCond %{HTTP_HOST} ^www\.buildopstech\.com$ [NC]
+  RewriteRule ^(.*)$ https://buildopstech.com/$1 [R=301,L]
+
   # Block direct web access to mail configuration and dotfiles
   RewriteRule ^api/mail-config\.php$ - [F,L]
-  RewriteRule ^\.env - [F,L]
+  RewriteRule ^\. - [F,L]
+
+  # Preserve legacy route equity cleanly
+  RewriteRule ^pricing/?$ /ongoing-management [R=301,L]
+  RewriteRule ^engagement/?$ /ongoing-management [R=301,L]
+  RewriteRule ^projects/?$ /portfolio [R=301,L]
 
   # Do not rewrite existing files, directories, or PHP API endpoints
   RewriteCond %{REQUEST_FILENAME} -f [OR]
   RewriteCond %{REQUEST_FILENAME} -d
   RewriteRule ^ - [L]
 
-  # Route all other SPA paths (/contact, /services, /pricing, etc.) to React
+  # Route all other application paths to the SPA shell
   RewriteRule ^ index.html [L]
 </IfModule>
 
@@ -24,3 +35,26 @@
     Deny from all
   </IfModule>
 </Files>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+
+  <If "%{HTTPS} == 'on'">
+    Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+  </If>
+
+  <FilesMatch "\.(html)$">
+    Header set Cache-Control "no-cache, no-store, must-revalidate"
+  </FilesMatch>
+
+  <FilesMatch "\.(js|css|woff2|jpg|jpeg|png|webp|svg|ico)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css application/javascript application/json image/svg+xml
+</IfModule>

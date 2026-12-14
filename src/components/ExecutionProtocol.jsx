@@ -5,70 +5,69 @@ export default function ExecutionProtocol() {
   const steps = [
     {
       index: '01',
-      phase: 'Consultation',
-      title: 'Discovery & System Audit',
-      summary: 'We listen to your goals, review your website, marketing, workflows, hosting, and support bottlenecks, and clarify priorities.',
+      phase: 'Discovery',
+      title: 'Consultation & System Audit',
+      summary: 'We evaluate your goals, website performance, marketing workflows, security posture, and manual bottlenecks before recommending scope.',
       deliverables: [
-        'Full tech, brand & lead flow audit',
-        'Bottleneck & risk identification',
-        'Prioritized action recommendations',
-        'Tailored quote after consultation'
-      ]
+        'Plain-English operational & tech audit',
+        'Prioritized quick wins & risk review',
+        'Single-service or partner scope alignment',
+        'Tailored proposal & custom quote',
+      ],
     },
     {
       index: '02',
-      phase: 'Strategy',
-      title: 'Architecture & Roadmap',
-      summary: 'We map software architecture, brand positioning, SEO structure, and workflow automations into a clear milestone plan.',
+      phase: 'Blueprint',
+      title: 'Architecture & Delivery Plan',
+      summary: 'We map design systems, technical SEO hierarchy, software modules, and workflow automations into clear milestones.',
       deliverables: [
-        'Clear technical & growth roadmap',
-        'UX, brand & funnel architecture',
-        'CRM, hosting & integration mapping',
-        'Agreed milestones before build starts'
-      ]
+        'Information architecture & UI design plan',
+        'API, CRM, hosting & security specifications',
+        'Clear milestone schedule & ownership model',
+        'Agreed review checkpoints prior to launch',
+      ],
     },
     {
       index: '03',
       phase: 'Execution',
-      title: 'Build, Automate & Launch',
-      summary: 'We engineer web/mobile platforms, connect AI & CRM workflows, launch SEO/marketing foundations, and harden security.',
+      title: 'Build, Integrate & Harden',
+      summary: 'We engineer web/mobile platforms, connect AI & CRM automations, configure DNS/hosting, and verify accessibility and speed.',
       deliverables: [
-        'Web/mobile apps & managed hosting',
-        'AI workflow & CRM integrations',
-        'Technical SEO & analytics setup',
-        'Thorough pre-launch verification'
-      ]
+        'Responsive web/mobile & API engineering',
+        'Technical SEO, metadata & schema setup',
+        'Security headers, validation & backups',
+        'Cross-device QA prior to production release',
+      ],
     },
     {
       index: '04',
-      phase: 'Ongoing Care',
-      title: 'Manage, Maintain & Scale',
-      summary: 'We stay accountable post-launch—running marketing & operations, maintaining updates, supporting staff, and guiding expansion.',
+      phase: 'Stewardship',
+      title: 'Manage, Maintain & Improve',
+      summary: 'After launch, we stay engaged to handle website care, app maintenance, SEO, marketing campaigns, and responsive team support.',
       deliverables: [
-        'Proactive updates, uptime & backups',
-        'Direct ongoing team support',
+        'Scheduled updates & uptime monitoring',
         'Continuous SEO & conversion tuning',
-        'Long-term technology consulting'
-      ]
-    }
+        'Direct technical support when questions arise',
+        'Ongoing advisory as business needs evolve',
+      ],
+    },
   ];
 
   return (
-    <section id="protocol" className="py-20 md:py-28 bg-[#080A10] border-t border-white/5 relative">
+    <section id="approach" className="py-20 md:py-24 bg-[#080A10] border-t border-white/5">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
-
-        <div className="border-b border-white/10 pb-6 mb-12">
+        <div className="border-b border-white/10 pb-6 mb-10">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div className="space-y-2">
               <div className="text-xs font-semibold text-[#FF7A00] uppercase tracking-wider">
-                How We Work
+                Our Approach
               </div>
               <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight font-heading">
-                Consultation to Long-Term Scale
+                How BuildOpsTech Works With You
               </h2>
             </div>
             <p className="text-sm text-slate-300 max-w-md leading-relaxed font-normal">
-              We tailor every scope and quote after understanding your business—never forcing one-size-fits-all packages onto unique operational needs.
+              Structured execution from first consultation to long-term management—with zero cookie-cutter templates or hidden handoffs.
             </p>
           </div>
         </div>
@@ -103,7 +102,6 @@ export default function ExecutionProtocol() {
             </div>
           ))}
         </div>
-
       </div>
     </section>
   );
