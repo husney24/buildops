@@ -3,124 +3,153 @@ import { Check, ArrowUpRight } from 'lucide-react';
 import RoiScopeCalculator from '../components/RoiScopeCalculator';
 
 export default function PricingPage({ onOpenContact, onOpenContactWithScope }) {
-  const tiers = [
+  const models = [
     {
-      name: 'Architectural Discovery Sprint',
-      price: '$12,500',
-      timeline: '2 Weeks',
-      bestFor: 'Founders needing formal HLD/LLD blueprints, threat modeling, and technical feasibility validation.',
+      name: 'Digital Transformation & Core Build',
+      tag: 'Project Engagement',
+      bestFor: 'Ideal for companies building a new web or mobile platform, refreshing brand positioning, launching SEO, or automating key workflows.',
       includes: [
-        'Complete High-Level & Low-Level Architecture (HLD/LLD)',
-        'Database Schema, Partitioning & Indexing strategy',
-        'Data Flow Diagrams & Threat Modeling Matrix',
-        'Direct 1-on-1 strategy sessions with Principal Systems Architects',
-        'Clickable production-grade system prototype',
-        '100% IP & Documentation handover'
+        'Discovery audit of current operations & bottlenecks',
+        'Custom scoped milestones tailored to your priorities',
+        'Full implementation across agreed tech & growth deliverables',
+        '100% ownership of source code, brand assets & domain setups',
+        'Smooth handover or seamless transition into ongoing care'
       ]
     },
     {
-      name: 'Full Core Build Sprint',
-      price: '$28,000 - $45,000',
-      timeline: '4 to 8 Weeks',
+      name: 'Complete Growth & Management Partner',
+      tag: 'All-In-One Retainer',
       popular: true,
-      bestFor: 'End-to-end production build of Autonomous AI Swarms, Cloud Infrastructure, or SaaS Platform.',
+      bestFor: 'Designed for ambitious businesses hiring BuildOps Tech as their unified technology, marketing, operations, maintenance, and support partner.',
       includes: [
-        'Dedicated senior engineering pod (3-4 senior engineers)',
-        'Deterministic AI pipelines or Kubernetes infrastructure',
-        'Automated CI/CD with GitOps (GitHub Actions / ArgoCD)',
-        'Comprehensive unit & integration tests (>90% coverage)',
-        'Weekly live production sprint demos',
-        '30-Day post-deployment SRE warranty & standby support'
+        'Dedicated partner across software, AI automation & operations',
+        'Ongoing digital marketing, SEO & conversion improvements',
+        'Business workflow, CRM & tool management support',
+        'Managed hosting, security hardening & proactive maintenance',
+        'Direct ongoing troubleshooting & priority consulting'
       ]
     },
     {
-      name: 'Dedicated Senior Engineering SWAT',
-      price: '$18,000 / Month',
-      timeline: 'Monthly Retainer',
-      bestFor: 'Venture-backed startups requiring continuous senior engineering capacity and architectural leadership.',
+      name: 'Consulting, Care & Technical Support',
+      tag: 'Ongoing Stewardship',
+      bestFor: 'For teams that already have digital assets live and need reliable hosting, security protection, updates, support, or strategic consulting.',
       includes: [
-        'Dedicated Principal Architect + Senior Systems Engineer',
-        'Continuous feature delivery & infrastructure scaling',
-        'Direct Slack/Discord access with sub-hour response SLA',
-        'Production incident escalation & zero-downtime rollouts',
-        'Quarterly SOC-2 / ISO compliance & threat modeling reviews',
-        'Zero long-term lock-in (Cancel anytime with 30-day notice)'
+        'Scheduled dependency, backup & uptime monitoring',
+        'Security posture audits, access controls & hardening',
+        'Direct team troubleshooting & rapid bug resolution',
+        'Regular performance tuning & technical SEO upkeep',
+        'Strategic technology & growth advisory sessions'
       ]
+    }
+  ];
+
+  const consultationSteps = [
+    {
+      step: '01',
+      title: 'Share Your Business Needs',
+      desc: 'Fill out our consultation enquiry form outlining what you want to build, improve, automate, or hand off to a reliable partner.'
+    },
+    {
+      step: '02',
+      title: 'Focused Discovery Call',
+      desc: 'We review your current systems, workflows, and growth targets directly with you—with zero sales fluff or templated pitches.'
+    },
+    {
+      step: '03',
+      title: 'Tailored Proposal & Quote',
+      desc: 'You receive a clear roadmap and custom quote matched precisely to your priorities, timeline, and desired level of ongoing support.'
     }
   ];
 
   const faqs = [
     {
-      q: 'How fast can we start a sprint?',
-      a: 'We onboard new clients within 5-7 business days following discovery review and mutual NDA execution.'
+      q: 'Why do you tailor quotes after a consultation instead of listing public prices?',
+      a: 'Every business has different existing tools, team size, automation complexity, and ongoing support expectations. Scoping after a conversation prevents overpaying for features you do not need or under-scoping critical operations.'
     },
     {
-      q: 'Do you outsource any engineering work?',
-      a: 'Zero. Every single line of code and architectural decision is executed 100% in-house by our senior engineering team led by our Principal Systems Architects.'
+      q: 'Can we hire BuildOps Tech to handle everything instead of just a website?',
+      a: 'Yes. Many businesses partner with us across software builds, AI automation, digital marketing, SEO, branding, CRM operations management, hosting, maintenance, security, and ongoing support.'
     },
     {
-      q: 'Who owns the intellectual property?',
-      a: 'You own 100% of all code, documentation, Terraform scripts, and design assets from the moment they are committed. We sign mutual NDAs before any technical discussion.'
+      q: 'Do we keep ownership of our accounts, code, and brand materials?',
+      a: 'Always. Every codebase, domain, hosting account, brand file, and marketing asset remains 100% owned by your business with zero vendor lock-in.'
     },
     {
-      q: 'What happens after launch?',
-      a: 'Every sprint includes an automated 30-day post-launch warranty with dedicated SRE monitoring and free hotfixes for any regressions.'
+      q: 'Can we start with an initial audit or consulting phase before committing to a full retainer?',
+      a: 'Yes. You can begin with a focused technology and growth consulting engagement to clarify priorities and receive a phased roadmap before deciding on implementation.'
     }
   ];
+
+  const handleSelectModel = (modelName) => {
+    if (onOpenContactWithScope) {
+      onOpenContactWithScope({
+        projectType: modelName,
+        engagementStyle: modelName,
+      });
+    } else if (onOpenContact) {
+      onOpenContact();
+    }
+  };
 
   return (
     <div className="pt-28 pb-24 bg-[#07080B] text-slate-100 min-h-screen">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Page Hero - Badge Removed */}
+
+        {/* Page Header */}
         <div className="border-b border-white/10 pb-6 mb-12">
+          <div className="text-xs font-semibold text-[#FF7A00] uppercase tracking-wider mb-2">
+            How Partnerships Work
+          </div>
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white font-heading tracking-tight mb-3">
-            Predictable Engineering Pricing
+            Partnerships &amp; Tailored Consultations
           </h1>
           <p className="text-slate-300 text-sm sm:text-base max-w-3xl leading-relaxed font-normal">
-            No bloated agency retainers. No junior hour padding. Fixed-scope, sprint-based pricing with direct Principal Architect execution.
+            We do not publish generic price tags because your business is not generic. Every engagement, deliverable roadmap, and quote is tailored after an initial discovery consultation.
           </p>
         </div>
 
-        {/* Pricing Tiers Grid - 6px radius, zero shadow */}
+        {/* How Consultation Scoping Works */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-14">
+          {consultationSteps.map((s) => (
+            <div key={s.step} className="p-6 rounded-[8px] bg-[#0A0D15] border border-white/10 space-y-2">
+              <div className="text-xs font-bold text-[#FF7A00]">Step {s.step}</div>
+              <h2 className="text-base font-bold text-white font-heading">{s.title}</h2>
+              <p className="text-xs text-slate-300 leading-relaxed font-normal">{s.desc}</p>
+            </div>
+          ))}
+        </div>
+
+        {/* Engagement Models Grid (Zero Public Pricing, Zero Floating Pill Badges) */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
-          {tiers.map((tier) => (
+          {models.map((model) => (
             <div
-              key={tier.name}
-              className={`p-6 sm:p-7 rounded-[6px] flex flex-col justify-between relative transition-colors ${
-                tier.popular
+              key={model.name}
+              className={`p-6 sm:p-7 rounded-[8px] flex flex-col justify-between transition-colors ${
+                model.popular
                   ? 'bg-[#101420] border-2 border-[#FF5E2B]'
                   : 'bg-[#0A0D15] border border-white/10 hover:border-white/20'
               }`}
             >
-              {tier.popular && (
-                <div className="absolute top-0 right-5 -translate-y-1/2 bg-[#FF5E2B] text-white font-bold text-[10px] px-2.5 py-0.5 rounded-[3px] uppercase tracking-wider">
-                  Recommended Tier
-                </div>
-              )}
-
               <div>
-                <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1.5">
-                  Sprint Tier
+                <div className={`text-xs font-bold uppercase tracking-wider mb-1.5 ${
+                  model.popular ? 'text-[#FF7A00]' : 'text-slate-400'
+                }`}>
+                  {model.tag}
                 </div>
                 <h3 className="text-lg sm:text-xl font-black text-white font-heading mb-3 leading-snug">
-                  {tier.name}
+                  {model.name}
                 </h3>
 
-                <div className="p-3.5 rounded-[5px] bg-white/[0.02] border border-white/10 mb-4">
-                  <div className="text-2xl font-black text-white font-heading">{tier.price}</div>
-                  <div className="text-xs text-slate-400 mt-0.5 font-medium">Timeline: {tier.timeline}</div>
+                <div className="pb-3 mb-4 border-b border-white/10 text-xs text-emerald-400 font-semibold">
+                  Custom Quote Tailored After Consultation
                 </div>
 
                 <p className="text-xs text-slate-300 leading-relaxed mb-5 font-normal">
-                  {tier.bestFor}
+                  {model.bestFor}
                 </p>
 
                 <div className="space-y-2 text-xs text-slate-300 pt-4 border-t border-white/10 mb-6">
-                  <div className="text-[10px] text-slate-400 uppercase tracking-wider font-bold mb-1.5">
-                    Included In This Tier:
-                  </div>
-                  {tier.includes.map((inc, i) => (
+                  {model.includes.map((inc, i) => (
                     <div key={i} className="flex items-start gap-2">
                       <Check className="w-3.5 h-3.5 text-[#FF5E2B] shrink-0 mt-0.5" />
                       <span className="leading-snug">{inc}</span>
@@ -130,43 +159,39 @@ export default function PricingPage({ onOpenContact, onOpenContactWithScope }) {
               </div>
 
               <button
-                onClick={onOpenContact}
-                className={`w-full py-3 rounded-[5px] text-xs font-semibold uppercase tracking-wider transition-opacity flex items-center justify-center gap-1.5 ${
-                  tier.popular
-                    ? 'bg-gradient-to-r from-[#FF5E2B] to-[#EA4C15] hover:opacity-90 text-white'
+                onClick={() => handleSelectModel(model.name)}
+                className={`w-full py-3 rounded-[5px] text-xs font-semibold tracking-wide transition-opacity flex items-center justify-center gap-1.5 ${
+                  model.popular
+                    ? 'bg-[#FF5E2B] hover:bg-[#ff6e3d] text-white'
                     : 'bg-white/[0.05] hover:bg-white/[0.1] text-white border border-white/15'
                 }`}
               >
-                <span>Select This Sprint</span>
+                <span>Request Tailored Quote</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />
               </button>
             </div>
           ))}
         </div>
 
-        {/* Embedded Dynamic Calculator */}
+        {/* Business Needs & Scope Planner */}
         <div className="mb-16">
           <RoiScopeCalculator onOpenContactWithScope={onOpenContactWithScope} />
         </div>
 
-        {/* FAQ Section */}
+        {/* FAQ */}
         <div className="mb-12">
           <div className="text-xs font-bold text-[#FF7A00] uppercase tracking-wider mb-2">
-            Common Inquiries
+            Partnership Clarity
           </div>
           <h2 className="text-2xl sm:text-3xl font-black text-white font-heading tracking-tight mb-6">
-            Frequently Asked Questions
+            Common Questions
           </h2>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             {faqs.map((faq, i) => (
-              <div key={i} className="p-5 sm:p-6 rounded-[6px] bg-[#0A0D15] border border-white/10 space-y-1.5">
-                <h3 className="text-sm sm:text-base font-bold text-white font-heading">
-                  {faq.q}
-                </h3>
-                <p className="text-xs text-slate-300 leading-relaxed font-normal">
-                  {faq.a}
-                </p>
+              <div key={i} className="p-5 sm:p-6 rounded-[8px] bg-[#0A0D15] border border-white/10 space-y-1.5">
+                <h3 className="text-sm sm:text-base font-bold text-white font-heading">{faq.q}</h3>
+                <p className="text-xs text-slate-300 leading-relaxed font-normal">{faq.a}</p>
               </div>
             ))}
           </div>

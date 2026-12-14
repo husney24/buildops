@@ -1,379 +1,515 @@
-// Centralized Technical Repository & Case Studies for BUILDOPS TECH
+// Centralized Services, Categories, Solution Blueprints & Partner Model for BUILDOPS TECH
+
+export const serviceCategories = [
+  {
+    id: 'build',
+    name: 'Build & Infrastructure',
+    shortName: 'Build & Tech',
+    description: 'Custom web and mobile software engineered alongside reliable cloud hosting.',
+    accent: '#FF5E2B',
+  },
+  {
+    id: 'growth',
+    name: 'Growth, Marketing & Brand',
+    shortName: 'Growth & Brand',
+    description: 'Digital marketing, technical SEO, and cohesive brand identity built to attract customers.',
+    accent: '#FF7A00',
+  },
+  {
+    id: 'operations',
+    name: 'Automation, Management & Advisory',
+    shortName: 'Automate & Manage',
+    description: 'AI workflows, operational systems, and strategic consulting to help teams scale.',
+    accent: '#10B981',
+  },
+  {
+    id: 'care',
+    name: 'Maintenance, Support & Security',
+    shortName: 'Maintain & Protect',
+    description: 'Proactive upkeep, dedicated support, and security hardening for continuous peace of mind.',
+    accent: '#3B82F6',
+  },
+];
 
 export const servicesData = [
+  // ── Category 1: Build & Infrastructure ──────────────────────────────────────
   {
-    id: 'ai-agents',
-    category: 'ai',
+    id: 'web-apps',
+    category: 'build',
+    categoryLabel: 'Build & Infrastructure',
     number: '01',
-    title: 'Autonomous AI Agents & Agentic Workflows',
-    tagline: 'Multi-agent swarms and deterministic enterprise intelligence.',
-    image: '/images/services/ai-agents.jpg',
-    heroImage: '/images/services/ai-agents.jpg',
-    accentColor: '#FF5E2B',
-    shortDesc: 'We engineer autonomous multi-agent ecosystems (LangGraph, CrewAI, AutoGen) that replace brittle human workflows with deterministic, self-evaluating AI pipelines.',
-    overview: 'Modern enterprise AI requires more than simple chat prompts. We build autonomous agent swarms with supervisory control trees, isolated sandboxed execution, and continuous DSPy evaluation loops. Each agent acts with deterministic precision, executing ERP queries, legal contract extraction, or multi-step financial auditing without human hallucination.',
-    deliverables: [
-      'Multi-agent orchestration & hierarchical supervisory nodes',
-      'Production RAG with hybrid dense/sparse vector retrieval',
-      'Private on-premise LLM fine-tuning & quantization',
-      'Continuous automated evaluation & hallucination fences',
-      'Deterministic JSON Schema tool-use validation layers',
-      'OpenTelemetry LLM tracing & token usage budget guards'
-    ],
-    architecture: {
-      framework: 'LangGraph & DSPy Assertions',
-      vectorEngine: 'Qdrant Distributed Cluster / Milvus',
-      inference: 'Llama 3.3 70B Quantized / Claude 3.5 Sonnet / OpenAI o1',
-      latency: '180ms - 450ms stream',
-      uptime: '99.99%'
-    },
-    techStack: ['Python 3.12', 'LangGraph', 'DSPy', 'Qdrant', 'FastAPI', 'Docker', 'OpenTelemetry'],
-    sprintTimeline: '3 to 6 Weeks',
-    pricingStarting: '$28,000'
-  },
-  {
-    id: 'cloud-devops',
-    category: 'cloud',
-    number: '02',
-    title: 'Cloud-Native Infrastructure & DevSecOps',
-    tagline: 'Zero-downtime multi-region Kubernetes & automated compliance.',
-    image: '/images/services/cloud-devops.jpg',
-    heroImage: '/images/services/cloud-devops.jpg',
-    accentColor: '#3B82F6',
-    shortDesc: 'Production-ready cloud architecture designed for multi-region resilience, sub-second failover, and extreme cost optimization.',
-    overview: 'We codify your entire infrastructure with Terraform and OpenTofu, turning chaotic cloud accounts into reproducible, self-healing environments. Our Kubernetes pod clusters utilize Karpenter for dynamic JIT node provisioning, cutting cloud infrastructure spend by up to 55% while guaranteeing zero downtime during version rollouts.',
-    deliverables: [
-      'EKS / GKE Kubernetes cluster architecture & GitOps (ArgoCD)',
-      'Infrastructure as Code (Terraform / OpenTofu)',
-      'Zero-downtime blue/green deployment pipelines',
-      'Automated SRE telemetry, Prometheus alerts & Grafana dashboards',
-      'SOC2 Type II & ISO 27001 compliance hardening',
-      'Automated disaster recovery & cross-region warm standbys'
-    ],
-    architecture: {
-      orchestrator: 'Kubernetes v1.31 / Bottlerocket OS',
-      gitops: 'ArgoCD / Helm / Kustomize',
-      iac: 'Terraform Enterprise / OpenTofu',
-      monitoring: 'Prometheus / Grafana / Datadog',
-      uptime: '99.999%'
-    },
-    techStack: ['AWS', 'GCP', 'Kubernetes', 'Terraform', 'ArgoCD', 'Prometheus', 'Cloudflare WAF'],
-    sprintTimeline: '2 to 5 Weeks',
-    pricingStarting: '$22,000'
-  },
-  {
-    id: 'web-platforms',
-    category: 'web',
-    number: '03',
-    title: 'High-Performance Web Platforms & Micro-Frontends',
-    tagline: 'Next.js 15, Edge computing, and ultra-fast web applications.',
+    title: 'Web Platforms & Applications',
+    tagline: 'Custom business websites, portals, and scalable web applications.',
     image: '/images/services/web-platforms.jpg',
     heroImage: '/images/services/web-platforms.jpg',
-    accentColor: '#FF7A00',
-    shortDesc: 'Ultra-fast, enterprise-grade web applications built with modern React 19 and Next.js architectures. Engineered for high concurrency and sub-50ms Edge responses.',
-    overview: 'We engineer digital flagships and complex enterprise web software with uncompromising speed. By leveraging Next.js 15 App Router, React Server Components (RSC), and Cloudflare Edge Workers, we eliminate bundle bloat, achieve perfect 100/100 Core Web Vitals, and handle millions of concurrent page views flawlessly.',
+    accentColor: '#FF5E2B',
+    shortDesc: 'Purpose-built websites, booking platforms, customer portals, and internal web software designed around how your business operates.',
+    overview: 'From high-converting customer storefronts to multi-role business portals and SaaS tools, we design and build clean, maintainable web applications tailored to your workflows. Every platform is fast on mobile, easy to navigate, and owned completely by your business.',
     deliverables: [
-      'Server-Side Rendered (SSR) & Static Next.js 15 architectures',
-      'Edge middleware routing & geo-distributed caching',
-      'Modular micro-frontend architecture with Module Federation',
-      'Type-safe end-to-end architectures with tRPC and Prisma',
-      'Full WCAG AAA accessibility & keyboard-first navigation',
-      'Instant global deployment & preview branch automation'
+      'Custom responsive websites, client portals, and interactive web applications',
+      'Online booking, quote request, and onboarding flows built to your business rules',
+      'Clean relational databases and API integrations with billing and CRM systems',
+      'Accessible, fast-loading frontend engineering without heavy template bloat',
+      'Conversion analytics tracking integrated across key user actions',
+      'Full source code ownership with clear architecture documentation'
     ],
     architecture: {
-      rendering: 'Next.js 15 Server Components & Streaming SSR',
-      edgeRuntime: 'Cloudflare Workers / Vercel Edge Middleware',
-      state: 'Zustand / TanStack Query / React 19 Actions',
-      styling: 'Tailwind CSS / CSS Modules / Token Pipeline'
+      frontend: 'React, Next.js, TypeScript & Tailwind CSS',
+      backend: 'Node.js, Python APIs & Relational Databases',
+      integrations: 'CRM, Payment Gateways & Email Systems',
+      ownership: '100% Client Source Code & Domain Control'
     },
-    techStack: ['React 19', 'Next.js 15', 'TypeScript', 'Tailwind CSS', 'Vercel', 'Node.js', 'tRPC'],
-    sprintTimeline: '4 to 8 Weeks',
-    pricingStarting: '$24,000'
+    techStack: ['React', 'Next.js', 'TypeScript', 'Node.js', 'PostgreSQL', 'Tailwind CSS'],
+    idealFor: 'Businesses needing a dependable flagship website, customer portal, or bespoke web software.'
   },
   {
-    id: 'mobile-engineering',
-    category: 'mobile',
-    number: '04',
-    title: 'Native & Cross-Platform Mobile Engineering',
-    tagline: 'Offline-first, fluid mobile apps with native hardware integration.',
+    id: 'mobile-apps',
+    category: 'build',
+    categoryLabel: 'Build & Infrastructure',
+    number: '02',
+    title: 'Mobile Application Development',
+    tagline: 'Responsive cross-platform and native mobile experiences for teams and customers.',
     image: '/images/services/mobile-engineering.jpg',
     heroImage: '/images/services/mobile-engineering.jpg',
     accentColor: '#F59E0B',
-    shortDesc: 'Mobile applications that feel truly native, responsive, and indestructible. Built using React Native or Flutter with custom native C++/Swift bridges.',
-    overview: 'We build consumer and enterprise mobile applications that maintain 60/120 FPS performance regardless of network stability. By implementing local SQLite and WatermelonDB engines with background delta synchronizations, our apps function seamlessly in airplanes, basements, or remote field environments.',
+    shortDesc: 'Customer-facing booking apps and field-team mobile tools engineered for smooth daily operation across phones and tablets.',
+    overview: 'Whether your customers need an intuitive mobile experience to book and manage services or your staff need reliable field checklists, job schedules, and photo uploads on the move, we build cross-platform and native mobile apps integrated directly with your central systems.',
     deliverables: [
-      'React Native & Flutter cross-platform architecture',
-      'Native Swift (iOS) & Kotlin (Android) specialized modules',
-      'Offline-first SQLite/WatermelonDB conflict-free replication',
-      'Biometric authentication (FaceID, Fingerprint) & Secure Enclave',
-      'Automated Fastlane deployment pipelines to App Store & Play Store',
-      'Crashlytics telemetry & automated memory leak regression suites'
+      'Cross-platform iOS and Android applications built from clean shared codebases',
+      'Customer booking, notifications, and live status tracking interfaces',
+      'Field operations apps for job checklists, time tracking, and dispatch sync',
+      'Offline-tolerant data sync for unreliable mobile network conditions',
+      'Secure authentication, role-based access, and push notifications',
+      'App store submission preparation and release pipeline setup'
     ],
     architecture: {
-      core: 'React Native New Architecture (TurboModules / Fabric)',
-      offlineStorage: 'WatermelonDB / SQLite Cipher Encryption',
-      telemetry: 'Native Swift/Kotlin C++ Bridges'
+      framework: 'React Native / Flutter / Native Bridges',
+      storage: 'Encrypted Local Cache + Cloud API Sync',
+      distribution: 'Automated Store Release Pipelines',
+      security: 'Token Authentication & Biometric Support'
     },
-    techStack: ['React Native', 'Flutter', 'Swift', 'Kotlin', 'SQLite', 'Fastlane', 'Firebase'],
-    sprintTimeline: '6 to 10 Weeks',
-    pricingStarting: '$30,000'
+    techStack: ['React Native', 'Flutter', 'TypeScript', 'REST APIs', 'Push Notifications'],
+    idealFor: 'Service operators, field teams, and consumer brands launching customer or staff mobile tools.'
   },
   {
-    id: 'saas-multi-tenant',
-    category: 'saas',
-    number: '05',
-    title: 'Modern SaaS Architecture & Multi-Tenant Engines',
-    tagline: 'Isolated tenants, usage metering, and enterprise RBAC/ABAC.',
-    image: '/images/services/saas-multi-tenant.jpg',
-    heroImage: '/images/services/saas-multi-tenant.jpg',
-    accentColor: '#8B5CF6',
-    shortDesc: 'From day zero to enterprise scale, we architect multi-tenant SaaS platforms with strict data isolation, dynamic tenant provisioning, and usage-based metering.',
-    overview: 'Scaling a SaaS platform requires solving multi-tenancy before your first enterprise client demands it. We engineer robust multi-tenant architectures supporting schema-per-tenant or database-per-tenant strategies, enterprise SAML Single Sign-On (Okta/Azure AD), and usage-metered billing that prevents revenue leakage.',
+    id: 'hosting',
+    category: 'build',
+    categoryLabel: 'Build & Infrastructure',
+    number: '03',
+    title: 'Managed Cloud & Hosting',
+    tagline: 'Dependable server setups, DNS, SSL, and authenticated business email routing.',
+    image: '/images/services/cloud-devops.jpg',
+    heroImage: '/images/services/cloud-devops.jpg',
+    accentColor: '#3B82F6',
+    shortDesc: 'We handle hosting setup, domain DNS, SSL encryption, performance caching, and reliable form/email delivery so your stack stays fast and online.',
+    overview: 'A slow or misconfigured host silently costs businesses leads and credibility. We configure, migrate, and manage modern cloud and web hosting environments—handling domain records, TLS certificates, SPF/DKIM/DMARC email authentication, and staging pipelines cleanly.',
     deliverables: [
-      'Dynamic tenant isolation (Schema or Database-per-tenant)',
-      'Usage-based billing engines via Stripe & Metronome',
-      'Enterprise Single Sign-On (SAML/Okta) & SCIM provisioning',
-      'Immutable audit logging & compliance data export systems',
-      'Granular Role-Based (RBAC) & Attribute-Based (ABAC) permissions',
-      'Automated onboarding & custom domain SSL reverse proxies'
+      'Cloud, VPS, or managed web hosting setup and zero-friction migrations',
+      'Domain DNS management, SSL certificates, and clean redirect rules',
+      'SPF, DKIM, DMARC, and authenticated SMTP alignment for inbox delivery',
+      'CDN edge caching and asset compression for rapid page loads',
+      'Automated daily off-site backups with verified restore procedures',
+      'Staging vs. production environment separation for safe updates'
     ],
     architecture: {
-      tenancy: 'PostgreSQL Dynamic Schema / Row-Level Security',
-      billing: 'Stripe Billing / Metronome Usage Metering',
-      auth: 'Auth0 Enterprise / WorkOS SAML SSO'
+      hosting: 'Cloudflare, Managed Cloud, VPS & Web Hosting',
+      deliverability: 'Authenticated SMTP + SPF / DKIM / DMARC',
+      reliability: 'Automated Backups & Uptime Alerts',
+      deployment: 'Controlled Release & Rollback Workflows'
     },
-    techStack: ['PostgreSQL', 'Stripe API', 'Auth0', 'WorkOS', 'Redis', 'NestJS', 'Go'],
-    sprintTimeline: '6 to 12 Weeks',
-    pricingStarting: '$35,000'
+    techStack: ['Cloudflare', 'Linux', 'Docker', 'DNS / SSL', 'SMTP Auth', 'CI/CD'],
+    idealFor: 'Businesses tired of broken DNS, emails landing in spam, or unreliable hosting providers.'
   },
+
+  // ── Category 2: Growth, Marketing & Brand ───────────────────────────────────
   {
-    id: 'realtime-data',
-    category: 'data',
-    number: '06',
-    title: 'Real-Time Streaming & High-Volume Data Systems',
-    tagline: 'Kafka event streams, ClickHouse OLAP, and live analytics.',
+    id: 'digital-marketing',
+    category: 'growth',
+    categoryLabel: 'Growth, Marketing & Brand',
+    number: '04',
+    title: 'Digital Marketing & Lead Funnels',
+    tagline: 'Targeted campaigns, high-converting landing pages, and measurable acquisition.',
     image: '/images/services/realtime-data.jpg',
     heroImage: '/images/services/realtime-data.jpg',
-    accentColor: '#EC4899',
-    shortDesc: 'Turn millions of unstructured events into instant intelligence. We build high-throughput event buses with Kafka/Redpanda and sub-second OLAP query engines using ClickHouse.',
-    overview: 'When relational databases choke on millions of events per second, we design event-driven streaming pipelines. Utilizing C++ based Redpanda and ClickHouse columnar storage, we achieve sub-50ms analytical dashboard query speeds over hundreds of millions of historical records.',
+    accentColor: '#FF7A00',
+    shortDesc: 'Connect messaging, paid campaigns, landing pages, and CRM follow-up into one cohesive acquisition system focused on real business enquiries.',
+    overview: 'Marketing fails when ad spend points at generic pages with weak tracking. We align campaign strategy, dedicated conversion landing pages, clear offers, email nurture sequences, and end-to-end attribution so you know what actually generates qualified pipeline.',
     deliverables: [
-      'Event-driven architecture with Kafka / Redpanda / Apache Flink',
-      'ClickHouse analytical datastores handling 50k+ inserts/sec',
-      'Real-time WebSocket & SSE bi-directional telemetry pipes',
-      'Automated ETL pipelines & parquet data lake synchronization',
-      'Distributed dead-letter queues & idempotent consumer loops',
-      'Grafana live operational dashboards & anomaly detection'
+      'Campaign and funnel strategy tailored to your core revenue services',
+      'Dedicated conversion landing pages engineered to match ad intent',
+      'Lead magnet, instant quote, and consultation booking funnels',
+      'Email marketing automation and structured follow-up sequences',
+      'Conversion event tracking across search, social, and web forms',
+      'Clear monthly performance summaries tied to real enquiries'
     ],
     architecture: {
-      broker: 'Redpanda C++ Core (Kafka API compatible)',
-      olap: 'ClickHouse Columnar Database',
-      streamProcessing: 'Apache Flink / Go Consumer Pods'
+      acquisition: 'Search, Social & Direct Funnel Landing Pages',
+      measurement: 'Conversion Events & UTM Source Attribution',
+      nurture: 'Automated Follow-Up & CRM Tagging',
+      iteration: 'A/B Messaging & Conversion Refinement'
     },
-    techStack: ['Kafka', 'Redpanda', 'ClickHouse', 'Apache Flink', 'Go', 'Python', 'Redis'],
-    sprintTimeline: '4 to 8 Weeks',
-    pricingStarting: '$32,000'
+    techStack: ['Landing Funnels', 'Paid Search', 'Conversion Tracking', 'Email Flows', 'CRO'],
+    idealFor: 'Businesses looking for consistent, trackable customer acquisition rather than vanity clicks.'
   },
   {
-    id: 'product-design-systems',
-    category: 'design',
-    number: '07',
-    title: 'Precision Product Design & Design Systems (UI/UX)',
-    tagline: 'High-density enterprise UX and automated design tokens.',
-    image: '/images/services/product-design.jpg',
-    heroImage: '/images/services/product-design.jpg',
-    accentColor: '#FF5E2B',
-    shortDesc: 'Complex enterprise software demands exceptional visual clarity. We architect high-density user experiences, mathematical design token systems, and production code component libraries.',
-    overview: 'Great enterprise software is engineered, not just decorated. We design ergonomic, high-density interfaces for traders, healthcare specialists, and engineers who spend 8+ hours a day inside software. Our design systems ship directly with automated Figma-to-Tailwind token pipelines.',
-    deliverables: [
-      'Full Figma component libraries with multi-state variants',
-      'Automated Style Dictionary design token pipeline to CSS/Tailwind',
-      'Complex data-table & dashboard information architecture',
-      'Interactive rapid prototypes tested with domain experts',
-      'WCAG AAA compliance documentation & color contrast matrix',
-      'Storybook documentation & live component catalog'
-    ],
-    architecture: {
-      designTool: 'Figma Auto-Layout & Variables',
-      codeExport: 'Style Dictionary / Tailwind Config',
-      testing: 'Chromatic Visual Regression'
-    },
-    techStack: ['Figma', 'Design Tokens', 'Storybook', 'Tailwind', 'Zeroheight'],
-    sprintTimeline: '3 to 5 Weeks',
-    pricingStarting: '$18,000'
-  },
-  {
-    id: 'api-microservices',
-    category: 'backend',
-    number: '08',
-    title: 'High-Concurrency APIs & Distributed Microservices',
-    tagline: 'gRPC, GraphQL federation, and sub-10ms response handlers.',
+    id: 'seo',
+    category: 'growth',
+    categoryLabel: 'Growth, Marketing & Brand',
+    number: '05',
+    title: 'Search Engine Optimization (SEO)',
+    tagline: 'Technical SEO foundations, structured service pages, and organic visibility.',
     image: '/images/services/api-microservices.jpg',
     heroImage: '/images/services/api-microservices.jpg',
     accentColor: '#10B981',
-    shortDesc: 'High-velocity backend services built with Go, Rust, or Node.js. Engineered with distributed caching, circuit-breaking resilience patterns, and distributed tracing.',
-    overview: 'We construct low-latency microservices architectures capable of withstanding massive traffic spikes. We implement gRPC for high-speed inter-service RPC communication, Apollo Federation for unified client queries, and Dragonfly in-memory clusters for sub-millisecond key-value caching.',
+    shortDesc: 'Build lasting organic visibility through fast site architecture, clean semantic structure, structured schema markup, and clear service content.',
+    overview: 'Good SEO is technical clarity combined with helpful structure. We audit crawl bottlenecks, fix indexing issues, design dedicated service and solution pages, add Schema.org structured data, and establish sustainable organic growth habits that compound over time.',
     deliverables: [
-      'High-throughput gRPC & GraphQL Federation gateways',
-      'Distributed in-memory caching with Redis and Dragonfly',
-      'OpenTelemetry distributed tracing & distributed transaction sagas',
-      'Rate-limiting, anti-abuse, and DDoS mitigation proxies',
-      'Idempotency keys & database connection pooling',
-      'Automated OpenAPI & Protocol Buffer schema contracts'
+      'Complete technical SEO audit (speed, mobile usability, crawl & index health)',
+      'Keyword and search-intent mapping across every core service offering',
+      'Clean URL architecture, internal linking, and semantic heading structure',
+      'Schema.org JSON-LD structured data for rich search understanding',
+      'On-page copy optimization focused on clarity and search relevance',
+      'Search Console monitoring and ongoing ranking improvement roadmap'
     ],
     architecture: {
-      gateway: 'Envoy / Apollo Federation / Go FastHTTP',
-      cache: 'Dragonfly Multi-Threaded Cluster',
-      tracing: 'OpenTelemetry / Jaeger'
+      technical: 'Semantic HTML5, Canonical Tags & Sitemaps',
+      structuredData: 'JSON-LD Schema Markup Integration',
+      performance: 'Core Web Vitals & Mobile Speed Optimization',
+      visibility: 'Search Console Health & Content Strategy'
     },
-    techStack: ['Go', 'Node.js', 'gRPC', 'GraphQL', 'Redis', 'OpenTelemetry', 'PostgreSQL'],
-    sprintTimeline: '3 to 6 Weeks',
-    pricingStarting: '$26,000'
+    techStack: ['Technical SEO', 'Schema.org', 'Content Structure', 'Web Vitals', 'Search Console'],
+    idealFor: 'Companies wanting steady, compounding organic search enquiries without relying solely on ads.'
+  },
+  {
+    id: 'branding',
+    category: 'growth',
+    categoryLabel: 'Growth, Marketing & Brand',
+    number: '06',
+    title: 'Branding & Visual Identity',
+    tagline: 'Cohesive positioning, visual systems, and trustworthy digital presentation.',
+    image: '/images/services/product-design.jpg',
+    heroImage: '/images/services/product-design.jpg',
+    accentColor: '#8B5CF6',
+    shortDesc: 'Elevate how customers perceive your business with sharp positioning, consistent visual identity, typography, and modern UI design systems.',
+    overview: 'First impressions shape trust before a prospect ever reads your copy. We craft clear brand positioning, visual identity systems, color palettes, typography standards, and reusable UI design components so every website, proposal, and campaign looks cohesive and authoritative.',
+    deliverables: [
+      'Brand positioning, value proposition framing, and tone-of-voice direction',
+      'Logo refinement, typography pairing, and high-contrast color systems',
+      'Reusable UI component libraries and digital design guidelines',
+      'Sales deck, social asset, and email header consistency templates',
+      'Brand clarity audit to eliminate outdated or fragmented visuals',
+      'Figma design tokens ready for direct frontend engineering'
+    ],
+    architecture: {
+      identity: 'Logo Marks, Color Tokens & Typographic Scales',
+      designSystem: 'Component Libraries & Layout Grids',
+      consistency: 'Web, Deck & Campaign Brand Standards',
+      handoff: 'Organized Vector & Design Assets'
+    },
+    techStack: ['Brand Strategy', 'Visual Identity', 'UI/UX Systems', 'Figma', 'Design Tokens'],
+    idealFor: 'Growing businesses outgrowing early DIY branding and needing a unified, premium presence.'
+  },
+
+  // ── Category 3: Automation, Management & Advisory ───────────────────────────
+  {
+    id: 'ai-automation',
+    category: 'operations',
+    categoryLabel: 'Automation, Management & Advisory',
+    number: '07',
+    title: 'AI & Workflow Automation',
+    tagline: 'Practical AI assistants and system integrations that cut repetitive manual admin.',
+    image: '/images/services/ai-agents.jpg',
+    heroImage: '/images/services/ai-agents.jpg',
+    accentColor: '#10B981',
+    shortDesc: 'Connect your inbox, forms, CRM, documents, and team tools using dependable AI workflows and automated pipelines with human oversight.',
+    overview: 'Rather than chasing fragile AI hype, we automate the practical bottlenecks slowing down your business every day: enquiry qualification, structured data extraction, follow-up drafting, internal knowledge assistants, and multi-step tool syncing with safe human approval gates.',
+    deliverables: [
+      'Custom customer & team AI assistants grounded strictly in approved business knowledge',
+      'Automated enquiry triage, categorization, and CRM pipeline creation',
+      'Cross-app workflow automations connecting forms, email, docs, and billing',
+      'Document summarizing and structured data extraction with validation checks',
+      'Automated appointment confirmations, reminders, and status notifications',
+      'Clear logging, fallback handling, and human-in-the-loop review controls'
+    ],
+    architecture: {
+      workflows: 'Event-Driven Webhooks & API Orchestration',
+      intelligence: 'Grounded AI Assistants with Schema Validation',
+      integrations: 'CRM, Email, Calendars, Accounting & Team Chat',
+      controls: 'Human Review Gates & Error Fallback Paths'
+    },
+    techStack: ['AI Workflows', 'Python', 'Node.js', 'REST Webhooks', 'CRM Sync', 'Automation'],
+    idealFor: 'Operations teams losing hours each week to copy-paste admin, slow follow-ups, and disconnected tools.'
+  },
+  {
+    id: 'business-management',
+    category: 'operations',
+    categoryLabel: 'Automation, Management & Advisory',
+    number: '08',
+    title: 'Business & Operations Management',
+    tagline: 'End-to-end digital operations, CRM systems, and ongoing operational coordination.',
+    image: '/images/services/saas-multi-tenant.jpg',
+    heroImage: '/images/services/saas-multi-tenant.jpg',
+    accentColor: '#FF5E2B',
+    shortDesc: 'We help organize and manage the digital backbone of your business—CRMs, booking workflows, SOP systems, vendor tools, and recurring digital tasks.',
+    overview: 'Growing businesses often juggle a dozen disconnected subscriptions without anyone owning the full operational picture. We act as your ongoing digital operations partner—structuring CRMs, booking workflows, client onboarding pipelines, reporting dashboards, and recurring tool administration.',
+    deliverables: [
+      'CRM setup, pipeline customization, and ongoing hygiene management',
+      'Client onboarding, scheduling, invoicing, and renewal workflow systems',
+      'Centralized operational dashboards tracking leads, tasks, and capacity',
+      'Vendor and SaaS stack consolidation to remove redundant subscriptions',
+      'Standard operating procedure (SOP) documentation for team onboarding',
+      'Ongoing day-to-day management of digital campaigns, web updates, and tools'
+    ],
+    architecture: {
+      crmOps: 'Pipeline Design, Lead Routing & Lifecycle Tracking',
+      process: 'Standardized Onboarding & Service Delivery Flows',
+      visibility: 'Unified Management Reporting & Dashboards',
+      partnership: 'Continuous Operational Ownership'
+    },
+    techStack: ['CRM Management', 'Operations Systems', 'Billing Flows', 'Dashboards', 'SOPs'],
+    idealFor: 'Founders and managers who want a trusted partner running and optimizing their digital operations.'
+  },
+  {
+    id: 'consulting',
+    category: 'operations',
+    categoryLabel: 'Automation, Management & Advisory',
+    number: '09',
+    title: 'Technology & Growth Consulting',
+    tagline: 'Clear strategic roadmaps, system audits, and digital transformation guidance.',
+    image: '/images/services/product-design.jpg',
+    heroImage: '/images/services/product-design.jpg',
+    accentColor: '#FF7A00',
+    shortDesc: 'Make confident technology, vendor, and growth decisions before spending budget—backed by thorough system audits and actionable roadmaps.',
+    overview: 'Before committing to a major software rebuild, agency campaign, or AI rollout, leaders need objective clarity. We review your existing architecture, website conversion performance, software spend, and team bottlenecks to deliver a prioritized roadmap tailored to business impact.',
+    deliverables: [
+      'Full digital maturity, website conversion, and technology stack audit',
+      'Build-vs-buy advisory to choose the right tools without over-engineering',
+      'Phased digital transformation and automation implementation roadmap',
+      'Architecture and vendor proposal reviews to avoid costly missteps',
+      'Executive advisory sessions on scaling teams, systems, and customer acquisition',
+      'Clear milestone scoping prior to development or rollout'
+    ],
+    architecture: {
+      auditing: 'UX, Conversion, Technical Debt & Spend Review',
+      strategy: 'Prioritized 90-Day & Multi-Phase Roadmaps',
+      advisory: 'Build-vs-Buy & Architecture Decisions',
+      alignment: 'Technology Decisions Tied to Commercial Goals'
+    },
+    techStack: ['Digital Strategy', 'System Audits', 'Transformation Roadmaps', 'Advisory'],
+    idealFor: 'Business owners and leadership teams planning a digital overhaul, software investment, or growth phase.'
+  },
+
+  // ── Category 4: Maintenance, Support & Security ─────────────────────────────
+  {
+    id: 'maintenance',
+    category: 'care',
+    categoryLabel: 'Maintenance, Support & Security',
+    number: '10',
+    title: 'Proactive Maintenance & Optimization',
+    tagline: 'Continuous updates, health monitoring, performance tuning, and content care.',
+    image: '/images/services/cloud-devops.jpg',
+    heroImage: '/images/services/cloud-devops.jpg',
+    accentColor: '#10B981',
+    shortDesc: 'Keep your websites, applications, and automations fast, up to date, and reliable month after month without pulling your internal team away.',
+    overview: 'Digital systems degrade quickly when left unattended—dependencies age, forms break silently, and pages slow down. Our proactive maintenance service handles dependency updates, uptime checks, speed optimization, broken-link fixes, and routine site/content updates cleanly.',
+    deliverables: [
+      'Scheduled framework, dependency, and integration compatibility updates',
+      'Continuous uptime, SSL, and form-delivery health verification',
+      'Ongoing page speed, image optimization, and asset hygiene',
+      'Routine landing page, service, and content updates on request',
+      'Automated off-site backup verification and staged pre-deploy testing',
+      'Monthly health and maintenance summary'
+    ],
+    architecture: {
+      monitoring: 'Automated Uptime & Endpoint Verification',
+      updates: 'Staged Dependency & Code Maintenance',
+      backups: 'Scheduled Off-Site Recovery Snapshots',
+      care: 'Ongoing Feature & Content Revisions'
+    },
+    techStack: ['Uptime Checks', 'Backups', 'Dependency Care', 'Speed Tuning', 'QA'],
+    idealFor: 'Businesses that want zero technical neglect after launch and reliable ongoing upkeep.'
+  },
+  {
+    id: 'support',
+    category: 'care',
+    categoryLabel: 'Maintenance, Support & Security',
+    number: '11',
+    title: 'Dedicated Ongoing Support',
+    tagline: 'Responsive technical and operational troubleshooting when your team needs answers.',
+    image: '/images/services/realtime-data.jpg',
+    heroImage: '/images/services/realtime-data.jpg',
+    accentColor: '#3B82F6',
+    shortDesc: 'Direct access to senior problem-solvers for bug fixes, email/CRM glitches, team onboarding help, and day-to-day digital questions.',
+    overview: 'When an email workflow stops syncing, a landing page breaks before a campaign, or your team needs fast technical help, waiting days in a generic ticket queue hurts revenue. We provide responsive direct support so issues are diagnosed and resolved promptly.',
+    deliverables: [
+      'Direct support channel with builders who understand your full stack',
+      'Fast root-cause troubleshooting across web apps, forms, DNS, and APIs',
+      'Bug resolution and emergency recovery assistance',
+      'Staff guidance and training on CRM, admin dashboards, and automations',
+      'Coordination with third-party hosting or SaaS vendors on your behalf',
+      'Clear issue tracking and documented resolutions'
+    ],
+    architecture: {
+      access: 'Direct Escalation Path Without Layered Queues',
+      diagnostics: 'Logs, Network & Integration Troubleshooting',
+      enablement: 'Team Walkthroughs & Operational Guidance',
+      continuity: 'Full Documentation of Fixes'
+    },
+    techStack: ['Direct Support', 'Root-Cause Triage', 'Vendor Coordination', 'Training'],
+    idealFor: 'Teams needing dependable, fast technical and digital operations backup every week.'
+  },
+  {
+    id: 'security',
+    category: 'care',
+    categoryLabel: 'Maintenance, Support & Security',
+    number: '12',
+    title: 'Security & Data Protection',
+    tagline: 'Access controls, vulnerability hardening, and dependable resilience practices.',
+    image: '/images/services/api-microservices.jpg',
+    heroImage: '/images/services/api-microservices.jpg',
+    accentColor: '#EF4444',
+    shortDesc: 'Protect customer data, admin portals, and infrastructure with clean authentication, input validation, least-privilege access, and recovery plans.',
+    overview: 'Every customer form, admin dashboard, and cloud environment needs practical, defense-in-depth protection. We audit exposed endpoints, harden server and DNS configurations, enforce role-based access controls, protect credentials, and prepare clear incident recovery playbooks.',
+    deliverables: [
+      'Web application, API, and hosting configuration security review',
+      'Role-based access control (RBAC) and least-privilege credential hygiene',
+      'HTTP security headers, CSP, input validation, and spam/bot protection',
+      'SSL/TLS, firewall rules, and private config protection',
+      'Encrypted backup routines and tested disaster recovery checklists',
+      'Clear security improvement plan tailored to your operational risk'
+    ],
+    architecture: {
+      perimeter: 'WAF, HTTPS Enforcement & Security Headers',
+      access: 'Role-Based Permissions & Secret Isolation',
+      validation: 'Server-Side Sanitization & Anti-Abuse Rules',
+      resilience: 'Tested Recovery & Backup Workflows'
+    },
+    techStack: ['Access Control', 'Security Headers', 'WAF', 'Input Validation', 'Backup Recovery'],
+    idealFor: 'Organizations handling sensitive customer enquiries, portals, or business-critical operations.'
   }
 ];
 
 export const projectsData = [
   {
-    id: 'nexuscore-fintech',
-    category: 'fintech',
+    id: 'digital-transformation-hub',
+    category: 'build',
     number: '01',
-    title: 'NexusCore FinTech High-Concurrency Ledger',
-    client: 'Global Payments & Cross-Border SaaS',
-    domain: 'Distributed Financial Systems',
-    image: '/images/projects/nexuscore-fintech.jpg',
-    heroImage: '/images/projects/nexuscore-fintech.jpg',
-    summary: 'Architected and shipped a multi-currency double-entry ledger handling hundreds of millions in monthly volume with immutable audit trails.',
-    metrics: [
-      { label: 'Monthly Volume', value: '$340M+' },
-      { label: 'Global p99 Latency', value: '18ms' },
-      { label: 'System Uptime', value: '99.999%' },
-      { label: 'Cloud Burn Cut', value: '-42%' }
-    ],
-    tech: ['Go 1.23', 'Apache Kafka', 'PostgreSQL', 'ClickHouse', 'AWS EKS', 'Docker'],
-    challenge: 'The client faced race conditions, double-charge edge cases, and painful manual reconciliation delays during market volatility surges. Their legacy Node monolith was timing out on transaction batch runs.',
-    solution: 'Re-engineered the transaction engine in Go utilizing an event-sourcing paradigm with strict partition keys across Apache Kafka topics. Integrated a ClickHouse OLAP cluster for real-time risk checks.',
-    impact: 'Eliminated reconciliation errors to 0.00%, cut p99 latency from 840ms to 18ms, and reduced cloud infrastructure footprint by 42% under multi-region high availability.',
-    testimonial: {
-      quote: 'BuildOps Tech rebuilt our core payment transaction engine in 6 weeks flat without dropping a single active customer session. Our p99 latency plummeted from 840ms to under 18ms.',
-      author: 'Marcus Vance',
-      role: 'Chief Technology Officer, NexusCore'
-    }
-  },
-  {
-    id: 'synthetix-agentic',
-    category: 'ai',
-    number: '02',
-    title: 'Synthetix Autonomous Enterprise Agent Swarm',
-    client: 'Series B Legal & Compliance Intelligence Platform',
-    domain: 'Autonomous AI Orchestration',
+    title: 'Unified Growth Platform, Booking Engine & CRM Sync',
+    client: 'Reference Blueprint · Multi-Service Businesses',
+    domain: 'Build, Growth & Operations',
     image: '/images/projects/synthetix-agentic.jpg',
     heroImage: '/images/projects/synthetix-agentic.jpg',
-    summary: 'Engineered a deterministic multi-agent supervisor system that ingests thousands of complex corporate contracts and auto-extracts verified risk vectors.',
+    summary: 'An integrated platform combining a high-converting website, interactive scope/booking intake, SEO landing structure, and automated CRM lead delivery.',
     metrics: [
-      { label: 'Manual Work Reduced', value: '-82%' },
-      { label: 'Autonomous Runs', value: '3.4M/mo' },
-      { label: 'Accuracy Benchmark', value: '99.4%' },
-      { label: 'Security Approval', value: 'SOC2 Pass' }
+      { label: 'Scope', value: 'End-to-End' },
+      { label: 'Lead Capture', value: 'Structured' },
+      { label: 'Mail Auth', value: 'SPF + DKIM' },
+      { label: 'Ownership', value: '100% Yours' }
     ],
-    tech: ['Python 3.12', 'LangGraph', 'Qdrant Vector DB', 'FastAPI', 'Next.js 15', 'DSPy'],
-    challenge: 'Off-the-shelf single-prompt LLM calls suffered severe hallucination rates and failed strict legal compliance audits. The client could not scale without hiring hundreds of manual legal paralegals.',
-    solution: 'Constructed a hierarchical multi-agent state machine in LangGraph featuring dedicated adversarial critic nodes, DSPy assertion validations, and dense/sparse hybrid vector search over private corporate databases.',
-    impact: 'Enabled the client to scale from 20 to 450 enterprise accounts without increasing back-office staff, achieving a verified 99.4% extraction accuracy across complex 100+ page contracts.',
-    testimonial: {
-      quote: 'Most agencies push generic ChatGPT wrappers. BuildOps Tech engineered a custom hierarchical multi-agent swarm that passed our Fortune 500 bank security audits without a single blocker.',
-      author: 'Elena Rostova',
-      role: 'Founder & CEO, Synthetix'
-    }
+    tech: ['React', 'Tailwind CSS', 'Authenticated SMTP', 'CRM Sync', 'Technical SEO', 'Analytics'],
+    challenge: 'Growing service companies often piece together slow site builders, disconnected forms that land in spam, and manual inbox follow-ups—causing warm enquiries to go cold.',
+    solution: 'Built a fast modular web platform paired with multi-step needs qualification, spam-protected TLS SMTP delivery, CRM webhook syncing, and clean conversion tracking.',
+    impact: 'Replaces scattered templates and guesswork with one owned commercial system ready for paid campaigns, organic search, and ongoing iteration.'
   },
   {
-    id: 'omnicloud-devops',
-    category: 'cloud',
+    id: 'ai-operations-automation',
+    category: 'operations',
+    number: '02',
+    title: 'AI Enquiry Triage & Business Workflow Suite',
+    client: 'Reference Blueprint · Operations-Heavy Teams',
+    domain: 'AI & Business Management',
+    image: '/images/projects/nexuscore-fintech.jpg',
+    heroImage: '/images/projects/nexuscore-fintech.jpg',
+    summary: 'Practical automation connecting customer intake, grounded AI knowledge assistance, task routing, and team notifications with clear human review.',
+    metrics: [
+      { label: 'Triage Mode', value: 'Automated' },
+      { label: 'Human Gate', value: 'Built-In' },
+      { label: 'Sync Layer', value: 'APIs + Hooks' },
+      { label: 'Manual Entry', value: 'Reduced' }
+    ],
+    tech: ['Python / FastAPI', 'Node.js', 'Grounded AI', 'Webhook Relays', 'CRM Pipelines', 'JSON Schemas'],
+    challenge: 'Teams spend hours daily sorting vague emails, re-typing enquiry notes into spreadsheets or CRMs, and answering repetitive service questions manually.',
+    solution: 'Engineered an integrated assistant and workflow relay that categorizes incoming business needs, summarizes requirements cleanly, routes tickets to the right owner, and syncs CRM stages.',
+    impact: 'Frees founders and operations managers from repetitive administrative overhead while keeping critical customer decisions under human review.'
+  },
+  {
+    id: 'brand-seo-acquisition-engine',
+    category: 'growth',
     number: '03',
-    title: 'OmniCloud Multi-Region Kubernetes & DevSecOps',
-    client: 'Enterprise Logistics & Supply Chain Giant',
-    domain: 'Cloud Architecture & SRE',
+    title: 'Cohesive Brand Re-Positioning, SEO & Ad Funnel Stack',
+    client: 'Reference Blueprint · Scaling Growth Brands',
+    domain: 'Branding, SEO & Marketing',
     image: '/images/projects/omnicloud-devops.jpg',
     heroImage: '/images/projects/omnicloud-devops.jpg',
-    summary: 'Complete architectural migration from monolithic legacy servers to a zero-downtime, multi-region Kubernetes infrastructure on AWS & Cloudflare.',
+    summary: 'A unified brand identity overhaul paired with fast dedicated service pages, structured schema markup, and measurable acquisition landing funnels.',
     metrics: [
-      { label: 'AWS Cost Reduction', value: '-54%' },
-      { label: 'Cutover Downtime', value: '0.00s' },
-      { label: 'CI/CD Cycle Time', value: '3.5 min' },
-      { label: 'Global Node Zones', value: '3 Regions' }
+      { label: 'Positioning', value: 'Unified' },
+      { label: 'Search Layer', value: 'JSON-LD SEO' },
+      { label: 'Attribution', value: 'Full Funnel' },
+      { label: 'Funnels', value: 'Goal-Aligned' }
     ],
-    tech: ['Kubernetes', 'Terraform', 'ArgoCD', 'Prometheus', 'Cloudflare WAF', 'AWS Bottlerocket'],
-    challenge: 'Fragile manual deployments took 4 hours and repeatedly caused server outages during peak holiday shopping surges. Server over-provisioning was costing $140,000+ per month in wasted compute.',
-    solution: 'Codified the entire infrastructure into Terraform, deployed multi-cluster EKS with Karpenter auto-scaling, and established automated blue/green canary rollouts via ArgoCD.',
-    impact: 'Slashed AWS infrastructure costs by 54% ($75,000/month saved) while cutting deployment time to 3.5 minutes with zero seconds of unplanned downtime over 14 consecutive months.',
-    testimonial: {
-      quote: 'Their Kubernetes migration and blue/green rollout strategy is pure surgical precision. Zero seconds of downtime during our peak shipping season, and they slashed our AWS burn by more than half.',
-      author: 'David Sterling',
-      role: 'VP of Infrastructure, OmniCloud'
-    }
+    tech: ['Brand Systems', 'Technical SEO', 'Schema.org', 'Conversion UX', 'GA4 Events', 'Landing Pages'],
+    challenge: 'Fragmented messaging, inconsistent design assets, and sluggish landing pages undermine trust and inflate customer acquisition costs across search and paid channels.',
+    solution: 'Aligned brand visuals, simplified service navigation into clear categories and detail pages, implemented structured SEO metadata, and connected conversion events end to end.',
+    impact: 'Gives prospects an immediate, trustworthy impression across every touchpoint while giving leadership clear visibility into what drives enquiries.'
   },
   {
-    id: 'hyperscale-health',
-    category: 'saas',
+    id: 'managed-hosting-security-care',
+    category: 'care',
     number: '04',
-    title: 'HyperScale Telemetry & Clinical SaaS Engine',
-    client: 'Decentralized Healthcare Monitoring Platform',
-    domain: 'HIPAA Regulated SaaS',
+    title: 'Managed Cloud Hosting, Security Hardening & Ongoing Care',
+    client: 'Reference Blueprint · Continuous Operations',
+    domain: 'Hosting, Security & Support',
     image: '/images/projects/hyperscale-health.jpg',
     heroImage: '/images/projects/hyperscale-health.jpg',
-    summary: 'Real-time patient telemetry processing platform streaming vitals from hospital hardware with sub-50ms emergency alert triggering.',
+    summary: 'Complete operational stewardship covering managed cloud deployments, access controls, backup routines, proactive updates, and responsive team support.',
     metrics: [
-      { label: 'Active Telemetry Feeds', value: '4.8M' },
-      { label: 'Alert Trigger Latency', value: '< 45ms' },
-      { label: 'Security Tier', value: 'HIPAA / SOC2' },
-      { label: 'Packet Drop Rate', value: '0.000%' }
+      { label: 'Care Model', value: 'Proactive' },
+      { label: 'Security', value: 'Layered' },
+      { label: 'Backups', value: 'Automated' },
+      { label: 'Support', value: 'Direct Team' }
     ],
-    tech: ['React 19', 'TypeScript', 'Node.js', 'Redpanda', 'TimescaleDB', 'Docker'],
-    challenge: 'Existing relational databases locked up under concurrent telemetry packets from 100+ hospitals, resulting in delayed clinical warning notifications.',
-    solution: 'Designed an event ingestion pipeline with Redpanda distributed streaming, TimescaleDB time-series storage, and high-density React 19 dashboards with WebSockets.',
-    impact: 'Achieved zero dropped packets over 18 months of continuous production, enabling instant critical alerts delivered in under 45 milliseconds to attending physicians.',
-    testimonial: {
-      quote: 'BuildOps Tech delivered an architecture that lives up to medical-grade reliability standards. Their team feels like an elite in-house SWAT pod.',
-      author: 'Dr. Aris Thorne',
-      role: 'Chief Medical Officer, HyperScale Health'
-    }
+    tech: ['Cloud Hosting', 'SSL / WAF', 'Access Control', 'Backups', 'Uptime Checks', 'Direct Support'],
+    challenge: 'After launch, businesses are often abandoned by short-term contractors—leaving updates neglected, security configurations exposed, and no reliable partner when things break.',
+    solution: 'Established continuous maintenance workflows, staged dependency checks, automated encrypted backups, hardened headers and credentials, and direct support access.',
+    impact: 'Keeps business-critical sites, applications, and customer data protected, responsive, and continuously improved under a single accountable partner.'
   }
 ];
 
 export const studioPodsData = [
   {
     podId: '01',
-    name: 'Core Systems & Autonomous AI Squad',
-    leadTitle: 'Principal AI & Distributed Systems Pod',
-    specialty: 'Autonomous AI Agent Swarms, LLM Evals & Low-Latency Microservices',
-    bio: 'Engineers mission-critical agentic workflows, deterministic DSPy pipelines, multi-tenant vector retrieval, and distributed backend services capable of handling 100k+ req/sec with sub-15ms p99 latency.',
-    benchmarks: ['<15ms p99 Stream Latency', '99.999% Fault-Tolerant SLA', '100k+ Concurrent QPS'],
-    tech: ['Python / PyTorch', 'LangGraph & DSPy', 'Go / Rust', 'Qdrant / Milvus', 'Temporal / Kafka'],
-    leadRole: 'Principal Systems Architect Lead',
-    sla: 'Sub-24h Architecture Review'
+    name: 'Build, Cloud & Security Practice',
+    leadTitle: 'Software, Hosting & Infrastructure Stewardship',
+    specialty: 'Web & Mobile Apps, Managed Cloud Hosting, Security Hardening & Maintenance',
+    bio: 'We design, build, host, and protect the technical systems your business depends on—ensuring clean code ownership, stable deployments, and reliable security practices.',
+    benchmarks: ['Web & Mobile Applications', 'Managed Hosting & Backups', 'Proactive Maintenance & Security'],
+    tech: ['React / Next.js', 'Mobile Apps', 'Cloud Hosting', 'Security Hardening', 'Support'],
+    leadRole: 'Technology & Reliability',
+    sla: 'Tailored After Consultation'
   },
   {
     podId: '02',
-    name: 'Cloud Infrastructure & High-Scale SRE Squad',
-    leadTitle: 'Principal Cloud & Platform SRE Pod',
-    specialty: 'Multi-Region Kubernetes, Zero-Downtime Blue/Green & Cloud FinOps',
-    bio: 'Designs immutable cloud topologies, automated GitOps deployment pipelines, and global multi-region edge failover networks. Eliminates single points of failure and cloud resource waste with mathematical rigor.',
-    benchmarks: ['Zero Downtime Migrations', '<1.2s Multi-Region Failover', 'SOC-2 Type II Fences'],
-    tech: ['AWS / GCP / Bare Metal', 'Kubernetes / Istio', 'Terraform / OpenTofu', 'ClickHouse / Redis', 'eBPF / Prometheus'],
-    leadRole: 'Principal Infrastructure Lead',
-    sla: 'Zero-Downtime Warranty'
+    name: 'Growth, Marketing & Brand Practice',
+    leadTitle: 'Visibility, Positioning & Customer Acquisition',
+    specialty: 'Digital Marketing, Technical SEO, Branding & Conversion Funnels',
+    bio: 'We unite cohesive brand presentation, search architecture, paid acquisition funnels, and clear messaging so the right businesses find, trust, and contact you.',
+    benchmarks: ['Digital Marketing & Funnels', 'Technical & Content SEO', 'Cohesive Brand Systems'],
+    tech: ['Digital Marketing', 'Technical SEO', 'Branding', 'Conversion UX', 'Analytics'],
+    leadRole: 'Digital Growth',
+    sla: 'Goal-Driven Roadmaps'
   },
   {
     podId: '03',
-    name: 'High-Performance Web & Product Engineering Squad',
-    leadTitle: 'Principal Frontend & Product Systems Pod',
-    specialty: 'Real-Time Telemetry Interfaces, Next.js/React Platforms & High-Density UX',
-    bio: 'Builds blazing fast, type-safe web applications and real-time streaming dashboards. Engineered with strict Core Web Vitals targets, sub-second TTFB, and zero client-side memory leakage.',
-    benchmarks: ['99+ Lighthouse Scores', '60 FPS Canvas & Telemetry', '<200ms Global TTFB'],
-    tech: ['React 19 / Next.js 15', 'TypeScript Strict', 'Tailwind CSS', 'WebSockets / SSE', 'Node.js / Bun'],
-    leadRole: 'Principal Product Architect Lead',
-    sla: '100% IP Transfer Guarantee'
+    name: 'Automation, Management & Advisory',
+    leadTitle: 'Operational Scale & Long-Term Partnership',
+    specialty: 'AI Automation, Business Operations Management, Support & Consulting',
+    bio: 'We automate repetitive work, organize CRMs and business workflows, advise leadership on smart technology investments, and stay on board to manage ongoing growth.',
+    benchmarks: ['AI & Workflow Automation', 'Business & CRM Management', 'Consulting & Dedicated Support'],
+    tech: ['AI Automation', 'CRM & Ops Management', 'Consulting', 'Workflow Sync', 'Ongoing Care'],
+    leadRole: 'Transformation & Ops',
+    sla: 'Dedicated Partner Model'
   }
 ];
 
-// Alias for backwards compatibility
 export const foundersData = studioPodsData;

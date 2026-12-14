@@ -1,388 +1,238 @@
 import React, { useState } from 'react';
-import { 
-  Network, 
-  Cpu, 
-  Database, 
-  Server, 
-  Shield, 
-  Workflow, 
-  Zap, 
-  Radio, 
-  Activity, 
-  CheckCircle2, 
-  ArrowRight
-} from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 
 export default function ArchitectureVisualizer({ onOpenContact }) {
-  const [activeBlueprint, setActiveBlueprint] = useState('agentic');
+  const [activePillar, setActivePillar] = useState('build');
   const [selectedNode, setSelectedNode] = useState(null);
 
-  const blueprints = {
-    agentic: {
-      id: 'agentic',
-      title: 'Autonomous Multi-Agent Swarm',
-      subtitle: 'Self-correcting LLM execution pipelines with human-in-the-loop gates',
-      latency: '180ms - 450ms stream',
-      uptime: '99.99%',
+  const pillars = {
+    build: {
+      id: 'build',
+      label: 'Build & Hosting',
+      title: 'Build, Host & Infrastructure',
+      subtitle: 'Custom software foundations built to be owned, fast, and reliable',
       nodes: [
         {
-          id: 'orchestrator',
-          name: 'Supervisor Agent (LangGraph)',
-          role: 'Task decomposition & state graph execution',
-          spec: 'Python 3.12 / FastAPI / StateGraph',
-          security: 'Deterministic guardrails + JSON Schema validation',
-          latency: '24ms',
-          type: 'Core'
+          id: 'webapps',
+          name: 'Web Platforms & Customer Portals',
+          role: 'Custom websites, booking portals, and internal web software built around your operations.',
+          spec: 'React, Next.js, TypeScript & Clean Relational Databases',
+          control: 'Zero template bloat · Full source code ownership',
         },
         {
-          id: 'retriever',
-          name: 'Hybrid Vector Retrieval Node',
-          role: 'Sub-15ms semantic RAG & BM25 sparse search',
-          spec: 'Qdrant Distributed Cluster / OpenAI text-embedding-3-large',
-          security: 'Row-level tenant encryption (AES-256)',
-          latency: '12ms',
-          type: 'Storage'
+          id: 'mobileapps',
+          name: 'Mobile Apps for Teams & Customers',
+          role: 'Smooth iOS & Android experiences for customer bookings, team checklists, and field updates.',
+          spec: 'Cross-platform mobile builds connected directly to your central data',
+          control: 'Role-based permissions & offline-tolerant sync',
         },
         {
-          id: 'worker-agents',
-          name: 'Specialized Execution Workers',
-          role: 'Parallel code generation, data analysis & API tools',
-          spec: 'Llama 3.3 70B & Claude 3.5 Sonnet Tool Use',
-          security: 'Isolated ephemeral sandbox container execution',
-          latency: '320ms',
-          type: 'Compute'
-        },
-        {
-          id: 'evaluator',
-          name: 'Automated Evaluation & Hallucination Gate',
-          role: 'Self-critique loop & factual grounding verifier',
-          spec: 'DSPy Assertions / Semantic Similarity Checkers',
-          security: 'Pre-flight prompt injection & jailbreak defenses',
-          latency: '45ms',
-          type: 'Security'
-        },
-        {
-          id: 'action-bus',
-          name: 'Enterprise Action Dispatcher',
-          role: 'Executes verified write actions into ERP/CRM/DBs',
-          spec: 'gRPC / Kafka Event Publisher',
-          security: 'Mutual TLS 1.3 / OAuth 2.0 Token Exchange',
-          latency: '18ms',
-          type: 'Action'
+          id: 'cloudhosting',
+          name: 'Managed Cloud Hosting & Business Email',
+          role: 'Clean deployments, DNS, SSL certificates, backups, and inbox-aligned form delivery.',
+          spec: 'Cloudflare, Cloud VPS & SPF / DKIM / DMARC Email Alignment',
+          control: 'Automated backups & uptime monitoring',
         }
       ]
     },
-    cloud: {
-      id: 'cloud',
-      title: 'Multi-Region Kubernetes & DevSecOps',
-      subtitle: 'Zero-downtime blue/green deployment topology with automated Karpenter autoscaling',
-      latency: '< 15ms Global Edge',
-      uptime: '99.999%',
+    growth: {
+      id: 'growth',
+      label: 'Growth, SEO & Brand',
+      title: 'Growth, Marketing & Brand',
+      subtitle: 'Turn brand clarity and search visibility into steady business enquiries',
       nodes: [
         {
-          id: 'edge-gateway',
-          name: 'Cloudflare Enterprise Edge & WAF',
-          role: 'Global Anycast DNS, DDoS mitigation & TLS 1.3 termination',
-          spec: 'Cloudflare Workers / Geo-routing / Rate Limiting',
-          security: 'Automated OWASP Top 10 blocking rules',
-          latency: '8ms',
-          type: 'Edge'
+          id: 'brand-identity',
+          name: 'Branding & Visual Identity',
+          role: 'Cohesive positioning, visual systems, typography, and modern UI standards across every channel.',
+          spec: 'Brand Guidelines, Visual Tokens & Consistent Digital Design',
+          control: 'Replaces fragmented or outdated visuals cleanly',
         },
         {
-          id: 'ingress-controller',
-          name: 'Envoy Ingress & Service Mesh (Istio)',
-          role: 'Intelligent path routing, JWT validation & circuit breaking',
-          spec: 'Envoy Proxy v1.31 / Istio Service Mesh',
-          security: 'mTLS between all internal microservices',
-          latency: '4ms',
-          type: 'Network'
+          id: 'seo-structure',
+          name: 'Search Engine Optimization (SEO)',
+          role: 'Clean service hierarchy, fast Core Web Vitals, and structured Schema.org data.',
+          spec: 'Semantic HTML5, JSON-LD Schema & Technical Crawl Hygiene',
+          control: 'Sustainable organic growth built directly into the site',
         },
         {
-          id: 'k8s-compute',
-          name: 'EKS/GKE Auto-Scaling Worker Pods',
-          role: 'Stateless API replicas with sub-second Karpenter JIT nodes',
-          spec: 'Bottlerocket OS / Kubernetes v1.31 / ARM64 Graviton',
-          security: 'Read-only root filesystems & non-root UID 1000',
-          latency: '16ms',
-          type: 'Compute'
-        },
-        {
-          id: 'distributed-db',
-          name: 'Aurora PostgreSQL Multi-Region Cluster',
-          role: 'High-concurrency ACID transactions with global read replicas',
-          spec: 'PostgreSQL 16 / PgBouncer connection pooling',
-          security: 'AWS KMS envelope encryption & point-in-time recovery',
-          latency: '3ms read',
-          type: 'Database'
-        },
-        {
-          id: 'telemetry-sre',
-          name: 'Prometheus & Grafana Observability',
-          role: 'Distributed OpenTelemetry tracing & sub-minute alerts',
-          spec: 'VictoriaMetrics / Grafana Enterprise / PagerDuty',
-          security: 'Role-based access control & SOC2 compliance logs',
-          latency: 'Real-time',
-          type: 'Observability'
+          id: 'marketing-funnels',
+          name: 'Digital Marketing & Lead Funnels',
+          role: 'Conversion landing pages, targeted campaigns, and tracked enquiry pipelines.',
+          spec: 'GA4 Conversion Events, UTM Capture & CRM Attribution',
+          control: 'Clear reporting tied to actual enquiries',
         }
       ]
     },
-    fintech: {
-      id: 'fintech',
-      title: 'High-Throughput FinTech Event Engine',
-      subtitle: 'Sub-millisecond ledger and double-entry transaction ordering engine',
-      latency: '18ms p99',
-      uptime: '99.999%',
+    operations: {
+      id: 'operations',
+      label: 'AI, Ops & Consulting',
+      title: 'Automation, Management & Advisory',
+      subtitle: 'Eliminate repetitive manual work and organize your business systems',
       nodes: [
         {
-          id: 'event-broker',
-          name: 'Apache Kafka Event Bus',
-          role: 'Strictly ordered idempotent financial transaction topics',
-          spec: 'Strimzi Kafka on K8s / 3-node quorum with Raft',
-          security: 'SASL/SCRAM authentication & TLS topic encryption',
-          latency: '6ms',
-          type: 'Streaming'
+          id: 'ai-workflows',
+          name: 'AI & Workflow Automation',
+          role: 'Grounded website assistants, lead triage, and automated syncing between tools.',
+          spec: 'Event Webhooks, Validated Schemas & Grounded AI Assistants',
+          control: 'Human review checkpoints on critical communications',
         },
         {
-          id: 'ledger-kernel',
-          name: 'Double-Entry Immutable Ledger',
-          role: 'Deterministic financial balancing & currency math (decimal128)',
-          spec: 'Go 1.23 / Optimized zero-allocation kernel',
-          security: 'Cryptographic SHA-256 state hashing & audit trail',
-          latency: '11ms',
-          type: 'Ledger'
+          id: 'ops-management',
+          name: 'Business & Operations Management',
+          role: 'Organizing CRM pipelines, onboarding flows, invoicing tools, and recurring digital admin.',
+          spec: 'Unified CRM Pipelines, SOP Documentation & Dashboards',
+          control: 'Reduces disconnected software clutter',
         },
         {
-          id: 'redis-cache',
-          name: 'Dragonfly / Redis Cache Layer',
-          role: 'Sub-millisecond balance checks and anti-double-spend locks',
-          spec: 'DragonflyDB Cluster / 2M+ OPS memory cache',
-          security: 'Ephemeral token leases & distributed mutexes',
-          latency: '1.2ms',
-          type: 'Cache'
+          id: 'tech-consulting',
+          name: 'Technology & Growth Consulting',
+          role: 'Honest system audits, build-vs-buy advisory, and phased transformation roadmaps.',
+          spec: 'Technical Debt, Conversion & Tool Spend Review',
+          control: 'Actionable clarity before investing in big changes',
+        }
+      ]
+    },
+    care: {
+      id: 'care',
+      label: 'Care, Support & Security',
+      title: 'Maintenance, Support & Security',
+      subtitle: 'Keep every platform fast, updated, protected, and supported long-term',
+      nodes: [
+        {
+          id: 'proactive-maint',
+          name: 'Proactive Maintenance & Tuning',
+          role: 'Routine dependency updates, broken-link fixes, speed checks, and content care.',
+          spec: 'Staged Pre-Deploy Testing, Uptime & Form Health Verification',
+          control: 'Prevents silent regressions after launch',
         },
         {
-          id: 'compliance-vault',
-          name: 'PCI-DSS Tokenization Vault',
-          role: 'Isolated cardholder data tokenization & encryption keys',
-          spec: 'HashiCorp Vault Enterprise / HSM Hardware modules',
-          security: 'FIPS 140-2 Level 3 HSM encryption root',
-          latency: '14ms',
-          type: 'Vault'
+          id: 'ongoing-support',
+          name: 'Dedicated Ongoing Support',
+          role: 'Fast direct troubleshooting, bug fixes, and guidance for your internal team.',
+          spec: 'Direct Escalation Channel & Third-Party Vendor Coordination',
+          control: 'No generic slow ticket queues',
+        },
+        {
+          id: 'security-hardening',
+          name: 'Cybersecurity & Data Protection',
+          role: 'Least-privilege access controls, security headers, validation, and tested backups.',
+          spec: 'RBAC, Secret Isolation, SSL/WAF & Recovery Playbooks',
+          control: 'Practical protection across apps, data & hosting',
         }
       ]
     }
   };
 
-  const current = blueprints[activeBlueprint] || blueprints.agentic;
+  const current = pillars[activePillar] || pillars.build;
   const activeNodeInfo = selectedNode || current.nodes[0];
 
   return (
     <section id="architecture" className="py-20 md:py-28 bg-[#080A10] border-t border-white/5 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Section Header - Badge Removed */}
+
         <div className="border-b border-white/10 pb-6 mb-10">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div className="space-y-2">
+              <div className="text-xs font-medium text-slate-400">
+                Connected Operations
+              </div>
               <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight font-heading">
-                System Architecture
+                How Every Part Connects
               </h2>
             </div>
             <p className="text-sm text-slate-300 max-w-md leading-relaxed font-normal">
-              Examine the actual architectural blueprints we deploy for clients. Select an archetype below to inspect internal nodes, data flows, and security protocols.
+              Select a lifecycle area below to see how our services operate together inside your business.
             </p>
           </div>
 
-          {/* Archetype Selector Tabs - 5px radius, zero shadow */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mt-6 pt-5 border-t border-white/5 text-xs">
-            {[
-              { id: 'agentic', label: 'Autonomous AI Swarm', icon: Cpu },
-              { id: 'cloud', label: 'Multi-Region Kubernetes', icon: Server },
-              { id: 'fintech', label: 'FinTech Event Streaming', icon: Activity },
-            ].map(tab => {
-              const TabIcon = tab.icon;
-              const isActive = activeBlueprint === tab.id;
+          {/* Clean Underline Switcher */}
+          <div className="flex flex-wrap items-center gap-6 mt-8 pt-4 border-t border-white/5 text-xs sm:text-sm">
+            {Object.values(pillars).map(tab => {
+              const isActive = activePillar === tab.id;
               return (
                 <button
                   key={tab.id}
                   onClick={() => {
-                    setActiveBlueprint(tab.id);
+                    setActivePillar(tab.id);
                     setSelectedNode(null);
                   }}
-                  className={`p-3.5 rounded-[5px] border text-left flex items-center justify-between transition-colors ${
+                  className={`pb-2 border-b-2 transition-colors font-medium ${
                     isActive
-                      ? 'bg-[#141A26] border-[#FF5E2B] text-white'
-                      : 'bg-[#0B0E16] border-white/10 text-slate-300 hover:text-white hover:border-white/20'
+                      ? 'border-[#FF5E2B] text-white font-semibold'
+                      : 'border-transparent text-slate-400 hover:text-white'
                   }`}
                 >
-                  <div className="flex items-center gap-2.5">
-                    <div className={`p-1.5 rounded-[3px] ${isActive ? 'bg-[#FF5E2B]/20 text-[#FF7A00]' : 'bg-white/5 text-slate-400'}`}>
-                      <TabIcon className="w-3.5 h-3.5" />
-                    </div>
-                    <span className="font-semibold text-xs">{tab.label}</span>
-                  </div>
-                  <span className={`text-[10px] font-bold px-2 py-0.5 rounded-[3px] ${
-                    isActive ? 'bg-[#FF5E2B] text-white' : 'bg-white/5 text-slate-400'
-                  }`}>
-                    {isActive ? 'Active' : 'Inspect'}
-                  </span>
+                  {tab.label}
                 </button>
               );
             })}
           </div>
         </div>
 
-        {/* Blueprint Overview Bar - 5px radius, zero shadow */}
-        <div className="bg-[#0C0F17] rounded-[5px] border border-white/10 p-4 mb-6 flex flex-wrap items-center justify-between gap-4 text-xs">
-          <div className="flex items-center gap-2">
-            <span className="text-slate-400 uppercase tracking-wider font-semibold">Archetype:</span>
-            <span className="text-white font-bold">{current.title}</span>
-            <span className="text-slate-400 hidden sm:inline">— {current.subtitle}</span>
-          </div>
-          <div className="flex items-center gap-5 text-xs">
-            <div className="flex items-center gap-1.5">
-              <span className="text-slate-400">Target Latency:</span>
-              <span className="text-[#FF7A00] font-bold">{current.latency}</span>
-            </div>
-            <div className="flex items-center gap-1.5">
-              <span className="text-slate-400">Target SLA:</span>
-              <span className="text-emerald-400 font-bold">{current.uptime}</span>
-            </div>
-          </div>
-        </div>
-
-        {/* Main Blueprint Canvas & Node Inspector */}
+        {/* Clean Two-Column Explorer (Zero Boxed Numbers) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          
-          {/* Blueprint Nodes Interactive Diagram - 6px radius, zero shadow */}
-          <div className="lg:col-span-7 bg-[#0B0E16] rounded-[6px] border border-white/10 p-5 sm:p-6 relative">
-            
-            {/* Top Bar Indicators */}
-            <div className="flex items-center justify-between border-b border-white/10 pb-3 mb-5 text-xs text-slate-400">
-              <span className="flex items-center gap-2 text-white font-medium">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#FF5E2B]"></span>
-                Click any node to inspect specifications
-              </span>
-              <span className="px-2 py-0.5 rounded-[3px] bg-white/5 text-[10px] text-slate-300">
-                Topology Graph v3.2
-              </span>
-            </div>
-
-            {/* Nodes Stack Flow */}
-            <div className="space-y-2.5 relative">
-              {current.nodes.map((node, index) => {
-                const isSelected = activeNodeInfo.id === node.id;
-                return (
-                  <div key={node.id} className="relative">
-                    {/* Flow Line connector */}
-                    {index < current.nodes.length - 1 && (
-                      <div className="absolute left-6 top-full h-2.5 w-[1px] bg-white/15 z-0"></div>
-                    )}
-
-                    <div
-                      onClick={() => setSelectedNode(node)}
-                      className={`p-3.5 rounded-[5px] border transition-colors cursor-pointer relative z-10 ${
-                        isSelected 
-                          ? 'bg-[#141A28] border-[#FF5E2B]' 
-                          : 'bg-[#0E121B] border-white/10 hover:border-white/20 hover:bg-[#121622]'
-                      }`}
-                    >
-                      <div className="flex items-center justify-between gap-3">
-                        <div className="flex items-center gap-3">
-                          <div className={`w-6 h-6 rounded-[3px] flex items-center justify-center text-xs font-bold ${
-                            isSelected ? 'bg-[#FF5E2B] text-white' : 'bg-white/5 text-slate-300 border border-white/10'
-                          }`}>
-                            {index + 1}
-                          </div>
-                          <div>
-                            <div className="text-xs sm:text-sm font-bold text-white flex items-center gap-2">
-                              <span>{node.name}</span>
-                              {isSelected && (
-                                <span className="text-[10px] text-[#FFA03A] font-semibold bg-[#FF5E2B]/15 px-1.5 py-0.2 rounded-[2px]">
-                                  Selected
-                                </span>
-                              )}
-                            </div>
-                            <div className="text-[11px] text-slate-300 mt-0.5">{node.role}</div>
-                          </div>
-                        </div>
-
-                        <div className="text-right shrink-0">
-                          <div className="text-[#FF7A00] font-bold text-xs">{node.latency}</div>
-                          <div className="text-[10px] text-slate-400 font-medium">{node.type}</div>
-                        </div>
-                      </div>
-                    </div>
+          <div className="lg:col-span-7 space-y-3">
+            {current.nodes.map((node, index) => {
+              const isSelected = activeNodeInfo.id === node.id;
+              return (
+                <button
+                  key={node.id}
+                  onClick={() => setSelectedNode(node)}
+                  className={`w-full text-left p-5 rounded-[6px] border transition-colors flex items-start gap-4 ${
+                    isSelected
+                      ? 'bg-[#111624] border-[#FF5E2B]'
+                      : 'bg-[#0B0E16] border-white/10 hover:border-white/25'
+                  }`}
+                >
+                  <span className={`text-xs font-bold pt-1 shrink-0 ${isSelected ? 'text-[#FF7A00]' : 'text-slate-500'}`}>
+                    0{index + 1}
+                  </span>
+                  <div>
+                    <h3 className="text-sm sm:text-base font-bold text-white font-heading">
+                      {node.name}
+                    </h3>
+                    <p className="text-xs text-slate-300 mt-1 leading-relaxed font-normal">
+                      {node.role}
+                    </p>
                   </div>
-                );
-              })}
-            </div>
-
-            <div className="mt-5 pt-3.5 border-t border-white/10 text-xs text-slate-400 flex items-center justify-between">
-              <span className="flex items-center gap-1.5">
-                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
-                <span>Deterministic Zero Memory Leak Engine</span>
-              </span>
-              <span className="text-white font-medium">Encrypted In-Transit & At-Rest</span>
-            </div>
+                </button>
+              );
+            })}
           </div>
 
-          {/* Right: Selected Node Technical Specifications - 6px radius, zero shadow */}
-          <div className="lg:col-span-5 bg-[#0C0F17] rounded-[6px] border border-white/15 p-5 sm:p-6">
-            
-            <div className="text-xs font-bold text-[#FF7A00] border-b border-white/10 pb-3 mb-5 flex items-center justify-between uppercase tracking-wider">
-              <span>Node Specifications</span>
-              <span className="text-slate-400 font-normal">ID: {activeNodeInfo.id}</span>
+          <div className="lg:col-span-5 bg-[#0C0F17] rounded-[8px] border border-white/15 p-6 space-y-5">
+            <div>
+              <div className="text-xs font-medium text-[#FF7A00] mb-1">
+                {current.title}
+              </div>
+              <h3 className="text-lg font-bold text-white font-heading">
+                {activeNodeInfo.name}
+              </h3>
+              <p className="text-xs text-slate-300 mt-1.5 leading-relaxed font-normal">
+                {activeNodeInfo.role}
+              </p>
             </div>
 
-            <h3 className="text-lg font-bold text-white tracking-tight mb-1.5 font-heading">
-              {activeNodeInfo.name}
-            </h3>
-
-            <p className="text-xs text-slate-300 mb-5 leading-relaxed font-normal">
-              {activeNodeInfo.role}
-            </p>
-
-            <div className="space-y-3 text-xs mb-6">
-              <div className="bg-white/[0.02] rounded-[5px] border border-white/10 p-3">
-                <div className="text-slate-400 text-[10px] uppercase tracking-wider font-semibold mb-1">
-                  Runtime Architecture & Spec
-                </div>
-                <div className="text-white font-bold text-xs">{activeNodeInfo.spec}</div>
+            <div className="space-y-3 pt-4 border-t border-white/10 text-xs">
+              <div>
+                <div className="text-slate-400 font-medium mb-0.5">Implementation Approach</div>
+                <div className="text-white font-semibold">{activeNodeInfo.spec}</div>
               </div>
-
-              <div className="bg-white/[0.02] rounded-[5px] border border-white/10 p-3">
-                <div className="text-slate-400 text-[10px] uppercase tracking-wider font-semibold mb-1">
-                  Security & Guardrail Implementation
-                </div>
-                <div className="text-emerald-400 font-semibold text-xs">{activeNodeInfo.security}</div>
-              </div>
-
-              <div className="grid grid-cols-2 gap-2.5">
-                <div className="bg-white/[0.02] rounded-[5px] border border-white/10 p-3">
-                  <div className="text-slate-400 text-[10px] uppercase tracking-wider font-semibold mb-0.5">
-                    Response Overhead
-                  </div>
-                  <div className="text-xl font-bold text-[#FF7A00] font-heading">{activeNodeInfo.latency}</div>
-                </div>
-                <div className="bg-white/[0.02] rounded-[5px] border border-white/10 p-3">
-                  <div className="text-slate-400 text-[10px] uppercase tracking-wider font-semibold mb-0.5">
-                    Resilience Tier
-                  </div>
-                  <div className="text-xs font-bold text-white mt-1">Class-A Zero Fallback</div>
-                </div>
+              <div>
+                <div className="text-slate-400 font-medium mb-0.5">What It Safeguards</div>
+                <div className="text-emerald-400 font-semibold">{activeNodeInfo.control}</div>
               </div>
             </div>
 
             <button
               onClick={onOpenContact}
-              className="w-full py-3 rounded-[5px] bg-gradient-to-r from-[#FF5E2B] to-[#EA4C15] hover:opacity-90 text-white font-semibold text-xs uppercase tracking-wider transition-opacity flex items-center justify-center gap-1.5"
+              className="w-full py-3 rounded-[5px] bg-[#FF5E2B] hover:bg-[#ff6e3d] text-white font-semibold text-xs tracking-wide transition-colors flex items-center justify-center gap-1.5"
             >
-              <span>Build This Custom Architecture</span>
+              <span>Discuss This For Your Business</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </button>
           </div>
-
         </div>
 
       </div>

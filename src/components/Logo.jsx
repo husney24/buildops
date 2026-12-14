@@ -59,7 +59,7 @@ export default function Logo({ size = 'default', showSubtext = false, onClick })
                 : 'text-[9px] tracking-[0.22em] mt-1'
             }`}
           >
-            DIGITAL SYSTEMS
+            GROWTH &amp; TECH PARTNER
           </span>
         )}
       </div>

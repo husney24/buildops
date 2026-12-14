@@ -16,15 +16,15 @@ import PricingPage from './pages/PricingPage';
 
 export default function App() {
   const [currentRoute, setCurrentRoute] = useState({ page: 'home', id: null });
+  const [servicesCategory, setServicesCategory] = useState('all');
   const [selectedModalProject, setSelectedModalProject] = useState(null);
   const [prefilledScope, setPrefilledScope] = useState(null);
 
-  // Clean URL Routing (No '#' symbol)
+  // Clean URL Routing
   useEffect(() => {
     const handleLocation = () => {
       let path = window.location.pathname.replace(/^\/+/, '');
-      
-      // Auto-clean legacy hash if user visits with '#'
+
       if (!path && window.location.hash) {
         path = window.location.hash.replace('#', '').replace(/^\/+/, '');
         window.history.replaceState(null, '', path ? `/${path}` : '/');
@@ -36,10 +36,9 @@ export default function App() {
         setCurrentRoute({ page: 'service-detail', id: path.split('/')[1] });
       } else if (path.startsWith('project/')) {
         setCurrentRoute({ page: 'project-detail', id: path.split('/')[1] });
-      } else if (['services', 'projects', 'about', 'contact', 'pricing'].includes(path)) {
-        setCurrentRoute({ page: path, id: null });
+      } else if (['services', 'projects', 'about', 'contact', 'engagement', 'pricing'].includes(path)) {
+        setCurrentRoute({ page: path === 'pricing' ? 'engagement' : path, id: null });
       } else {
-        // Fallback for homepage anchor targets (e.g. #architecture, #protocol)
         setCurrentRoute({ page: 'home', id: null });
         setTimeout(() => {
           const el = document.getElementById(path);
@@ -65,6 +64,10 @@ export default function App() {
       newUrl = `/project/${targetOrId}`;
       window.history.pushState(null, '', newUrl);
       setCurrentRoute({ page: 'project-detail', id: targetOrId });
+    } else if (page === 'services') {
+      setServicesCategory(targetOrId || 'all');
+      window.history.pushState(null, '', '/services');
+      setCurrentRoute({ page: 'services', id: null });
     } else if (page === 'home' && targetOrId) {
       if (currentRoute.page !== 'home') {
         window.history.pushState(null, '', '/');
@@ -78,9 +81,10 @@ export default function App() {
         if (el) el.scrollIntoView({ behavior: 'smooth' });
       }
     } else {
-      newUrl = page === 'home' ? '/' : `/${page}`;
+      const normalizedPage = page === 'pricing' ? 'engagement' : page;
+      newUrl = normalizedPage === 'home' ? '/' : `/${normalizedPage}`;
       window.history.pushState(null, '', newUrl);
-      setCurrentRoute({ page, id: null });
+      setCurrentRoute({ page: normalizedPage, id: null });
     }
   };
 
@@ -88,43 +92,52 @@ export default function App() {
     navigateTo('contact');
   };
 
+  const handleOpenContactWithScope = (scope) => {
+    setPrefilledScope(scope);
+    navigateTo('contact');
+  };
+
   return (
     <div className="min-h-screen bg-[#07080B] text-slate-100 flex flex-col font-sans selection:bg-[#FF5E2B] selection:text-white">
-      {/* Top Fixed Navigation Bar */}
-      <Navbar 
+      <Navbar
         currentPage={currentRoute.page}
         onNavigate={navigateTo}
         onOpenContact={handleOpenContact}
       />
 
-      {/* Dynamic Page Router */}
       <main className="flex-1">
         {currentRoute.page === 'home' && (
-          <HomePage 
+          <HomePage
             onOpenContact={handleOpenContact}
+            onOpenContactWithScope={handleOpenContactWithScope}
             onSelectProject={(proj) => setSelectedModalProject(proj)}
             onNavigateService={(id) => navigateTo('service-detail', id)}
             onNavigateProject={(id) => navigateTo('project-detail', id)}
+            onNavigate={navigateTo}
           />
         )}
 
         {currentRoute.page === 'services' && (
-          <ServicesPage 
+          <ServicesPage
+            initialCategory={servicesCategory}
             onNavigateService={(id) => navigateTo('service-detail', id)}
             onOpenContact={handleOpenContact}
+            onOpenContactWithScope={handleOpenContactWithScope}
           />
         )}
 
         {currentRoute.page === 'service-detail' && (
-          <ServiceDetailPage 
+          <ServiceDetailPage
             serviceId={currentRoute.id}
-            onBack={() => navigateTo('services')}
+            onBack={() => navigateTo('services', 'all')}
             onOpenContact={handleOpenContact}
+            onOpenContactWithScope={handleOpenContactWithScope}
+            onNavigateService={(id) => navigateTo('service-detail', id)}
           />
         )}
 
         {currentRoute.page === 'projects' && (
-          <ProjectsPage 
+          <ProjectsPage
             onNavigateProject={(id) => navigateTo('project-detail', id)}
             onSelectProject={(proj) => setSelectedModalProject(proj)}
             onOpenContact={handleOpenContact}
@@ -132,52 +145,52 @@ export default function App() {
         )}
 
         {currentRoute.page === 'project-detail' && (
-          <ProjectDetailPage 
+          <ProjectDetailPage
             projectId={currentRoute.id}
             onBack={() => navigateTo('projects')}
             onOpenContact={handleOpenContact}
+            onOpenContactWithScope={handleOpenContactWithScope}
           />
         )}
 
         {currentRoute.page === 'about' && (
-          <AboutPage 
+          <AboutPage
             onOpenContact={handleOpenContact}
+            onNavigate={navigateTo}
           />
         )}
 
         {currentRoute.page === 'contact' && (
-          <ContactPage 
+          <ContactPage
             prefilledScope={prefilledScope}
           />
         )}
 
-        {currentRoute.page === 'pricing' && (
-          <PricingPage 
+        {currentRoute.page === 'engagement' && (
+          <PricingPage
             onOpenContact={handleOpenContact}
+            onOpenContactWithScope={handleOpenContactWithScope}
           />
         )}
       </main>
 
-      {/* Global Architectural Footer */}
-      <Footer 
+      <Footer
         onNavigate={navigateTo}
         onOpenContact={handleOpenContact}
       />
 
-      {/* Quick Specs Case Study Modal */}
       {selectedModalProject && (
         <ProjectModal
           project={selectedModalProject}
           onClose={() => setSelectedModalProject(null)}
           onEngage={() => {
             setSelectedModalProject(null);
-            handleOpenContact();
+            handleOpenContactWithScope({ projectType: selectedModalProject.title });
           }}
         />
       )}
 
-      {/* Floating Chatbot Widget on Bottom Right */}
-      <ChatbotWidget 
+      <ChatbotWidget
         onOpenContact={handleOpenContact}
       />
     </div>

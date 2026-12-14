@@ -1,167 +1,176 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { ArrowRight, ArrowUpRight, Check } from 'lucide-react';
-import { servicesData } from '../data/siteData';
+import { serviceCategories, servicesData } from '../data/siteData';
 
-export default function ServicesPage({ onNavigateService, onOpenContact }) {
-  const [activeFilter, setActiveFilter] = useState('all');
+export default function ServicesPage({ initialCategory = 'all', onNavigateService, onOpenContact, onOpenContactWithScope }) {
+  const [activeFilter, setActiveFilter] = useState(initialCategory || 'all');
 
-  const filtered = activeFilter === 'all'
-    ? servicesData
-    : servicesData.filter(s => s.category === activeFilter);
+  useEffect(() => {
+    setActiveFilter(initialCategory || 'all');
+  }, [initialCategory]);
+
+  const categoriesToShow = activeFilter === 'all'
+    ? serviceCategories
+    : serviceCategories.filter(c => c.id === activeFilter);
+
+  const handleInquireService = (service) => {
+    if (onOpenContactWithScope) {
+      onOpenContactWithScope({
+        projectType: service.title,
+        selectedCapabilities: [service.title],
+      });
+    } else if (onOpenContact) {
+      onOpenContact();
+    }
+  };
 
   return (
     <div className="pt-28 pb-24 bg-[#07080B] text-slate-100 min-h-screen">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Page Hero Header - Badge Removed */}
-        <div className="border-b border-white/10 pb-6 mb-10">
+
+        {/* Page Hero */}
+        <div className="border-b border-white/10 pb-8 mb-12">
+          <div className="text-xs font-semibold text-[#FF7A00] uppercase tracking-wider mb-2">
+            Services Directory
+          </div>
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white font-heading tracking-tight mb-3">
-            Our Core Services
+            Clear Services Built Around Real Business Needs
           </h1>
           <p className="text-slate-300 text-sm sm:text-base max-w-3xl leading-relaxed font-normal">
-            We architect and build mission-critical digital systems for venture-backed startups and modern enterprises. Every discipline is executed by dedicated senior engineering squads with zero outsourcing.
+            Whether you need one critical platform built or a long-term partner managing technology, marketing, operations, hosting, and security together—every capability is laid out plainly below.
           </p>
 
-          {/* Filter Bar - 5px radius, zero shadow */}
-          <div className="flex flex-wrap items-center gap-2 mt-6 pt-5 border-t border-white/5 text-xs font-medium">
-            <span className="text-slate-400 mr-2 font-medium">Category:</span>
-            {[
-              { id: 'all', label: 'All Disciplines' },
-              { id: 'ai', label: 'Autonomous AI' },
-              { id: 'cloud', label: 'Cloud & DevOps' },
-              { id: 'web', label: 'Web Platforms' },
-              { id: 'mobile', label: 'Mobile Engineering' },
-              { id: 'saas', label: 'SaaS Engines' },
-              { id: 'data', label: 'Data Streaming' },
-            ].map(f => (
+          {/* Clean Minimal Category Links (Underline Style, No Heavy Pill Tabs) */}
+          <div className="flex flex-wrap items-center gap-6 mt-8 pt-4 border-t border-white/5 text-xs sm:text-sm">
+            <button
+              onClick={() => setActiveFilter('all')}
+              className={`pb-2 border-b-2 transition-colors font-medium ${
+                activeFilter === 'all'
+                  ? 'border-[#FF5E2B] text-white font-semibold'
+                  : 'border-transparent text-slate-400 hover:text-white'
+              }`}
+            >
+              All Categories
+            </button>
+            {serviceCategories.map(cat => (
               <button
-                key={f.id}
-                onClick={() => setActiveFilter(f.id)}
-                className={`px-3.5 py-1.5 rounded-[5px] transition-colors ${
-                  activeFilter === f.id
-                    ? 'bg-[#FF5E2B] text-white font-semibold'
-                    : 'bg-white/[0.04] text-slate-300 border border-white/10 hover:border-white/20 hover:text-white'
+                key={cat.id}
+                onClick={() => setActiveFilter(cat.id)}
+                className={`pb-2 border-b-2 transition-colors font-medium ${
+                  activeFilter === cat.id
+                    ? 'border-[#FF5E2B] text-white font-semibold'
+                    : 'border-transparent text-slate-400 hover:text-white'
                 }`}
               >
-                {f.label}
+                {cat.shortName}
               </button>
             ))}
           </div>
         </div>
 
-        {/* Services Full Grid - 6px radius, zero shadow */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
-          {filtered.map((service) => (
-            <div
-              key={service.id}
-              className="rounded-[6px] bg-[#0A0D14] border border-white/10 hover:border-white/20 transition-colors flex flex-col justify-between group overflow-hidden"
-            >
-              {/* Image Header */}
-              <div className="relative h-56 sm:h-64 w-full overflow-hidden bg-slate-900 border-b border-white/10">
-                <img 
-                  src={service.image} 
-                  alt={service.title} 
-                  className="w-full h-full object-cover opacity-80 group-hover:opacity-95 transition-opacity"
-                  loading="lazy"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0A0D14] via-black/40 to-transparent"></div>
-
-                <div className="absolute top-3 left-3 right-3 flex items-center justify-between text-xs z-10">
-                  <span className="text-white bg-black/80 px-2.5 py-0.5 rounded-[3px] border border-white/10 text-[11px] font-bold">
-                    Discipline // {service.number}
-                  </span>
-                  <span className="text-orange-300 bg-black/80 px-2.5 py-0.5 rounded-[3px] border border-[#FF5E2B]/20 text-[11px] font-medium">
-                    Sprint: {service.sprintTimeline}
-                  </span>
-                </div>
-              </div>
-
-              {/* Body */}
-              <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between space-y-5">
-                <div>
-                  <h2 className="text-lg sm:text-xl font-bold text-white font-heading tracking-tight mb-1.5 group-hover:text-[#FF7A00] transition-colors">
-                    {service.title}
-                  </h2>
-
-                  <div className="text-xs text-slate-400 mb-3 font-medium">
-                    {service.tagline}
-                  </div>
-
-                  <p className="text-xs text-slate-300 leading-relaxed mb-4 font-normal">
-                    {service.overview}
-                  </p>
-
-                  {/* Core Deliverables Checklist */}
-                  <div className="space-y-2 mb-4 text-xs text-slate-300">
-                    <div className="text-[10px] text-slate-400 uppercase tracking-wider font-bold mb-1">
-                      Key Deliverables
-                    </div>
-                    {service.deliverables.slice(0, 3).map((item, i) => (
-                      <div key={i} className="flex items-start gap-2">
-                        <Check className="w-3.5 h-3.5 text-[#FF5E2B] shrink-0 mt-0.5" />
-                        <span>{item}</span>
-                      </div>
-                    ))}
-                  </div>
-
-                  {/* Tech Stack */}
-                  <div className="flex flex-wrap gap-1 text-xs text-slate-300 mb-2">
-                    {service.techStack.map(t => (
-                      <span key={t} className="px-2 py-0.5 rounded-[3px] bg-white/[0.04] border border-white/5 text-[11px] font-medium">
-                        {t}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Actions & Starting Price - 5px radius */}
-                <div className="pt-3 border-t border-white/10 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 text-xs">
+        {/* Services Organized Cleanly by Category */}
+        <div className="space-y-20 mb-16">
+          {categoriesToShow.map((cat) => {
+            const catServices = servicesData.filter(s => s.category === cat.id);
+            return (
+              <section key={cat.id} className="space-y-6">
+                <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-4 border-b border-white/10">
                   <div>
-                    <span className="text-slate-400 text-[10px] uppercase font-semibold block">Delivery Sprint</span>
-                    <span className="text-sm font-bold text-white">{service.sprintTimeline}</span>
+                    <span className="text-xs font-bold uppercase tracking-wider" style={{ color: cat.accent }}>
+                      {cat.shortName}
+                    </span>
+                    <h2 className="text-2xl sm:text-3xl font-black text-white font-heading tracking-tight mt-0.5">
+                      {cat.name}
+                    </h2>
                   </div>
-
-                  <div className="flex items-center gap-2">
-                    <button
-                      onClick={() => onNavigateService(service.id)}
-                      className="px-3.5 py-2 rounded-[5px] bg-white/[0.05] hover:bg-white/[0.1] border border-white/15 text-white font-semibold transition-colors flex items-center gap-1.5"
-                    >
-                      <span>Deep Dive</span>
-                      <ArrowRight className="w-3.5 h-3.5 text-[#FF7A00]" />
-                    </button>
-
-                    <button
-                      onClick={onOpenContact}
-                      className="px-4 py-2 rounded-[5px] bg-gradient-to-r from-[#FF5E2B] to-[#EA4C15] hover:opacity-90 text-white font-semibold transition-opacity flex items-center gap-1.5"
-                    >
-                      <span>Inquire</span>
-                      <ArrowUpRight className="w-3.5 h-3.5" />
-                    </button>
-                  </div>
+                  <p className="text-xs sm:text-sm text-slate-400 max-w-md font-normal">
+                    {cat.description}
+                  </p>
                 </div>
-              </div>
-            </div>
-          ))}
+
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                  {catServices.map((service) => (
+                    <div
+                      key={service.id}
+                      className="rounded-[8px] bg-[#0A0D15] border border-white/10 hover:border-white/25 transition-colors flex flex-col justify-between group overflow-hidden"
+                    >
+                      {/* Clean Image Header (No corner badge overlays) */}
+                      <div className="relative h-44 w-full overflow-hidden bg-slate-900 border-b border-white/10">
+                        <img
+                          src={service.image}
+                          alt={service.title}
+                          className="w-full h-full object-cover opacity-80 group-hover:opacity-95 transition-opacity"
+                          loading="lazy"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#0A0D15] via-black/30 to-transparent"></div>
+                      </div>
+
+                      <div className="p-6 flex-1 flex flex-col justify-between space-y-5">
+                        <div>
+                          <div className="text-[11px] font-semibold text-slate-500 mb-1.5">
+                            Service {service.number}
+                          </div>
+                          <h3 className="text-lg font-bold text-white font-heading tracking-tight mb-2 group-hover:text-[#FF7A00] transition-colors">
+                            {service.title}
+                          </h3>
+                          <p className="text-xs text-slate-300 leading-relaxed mb-4 font-normal">
+                            {service.shortDesc}
+                          </p>
+
+                          <div className="space-y-2 pt-3 border-t border-white/[0.06] text-xs text-slate-300">
+                            {service.deliverables.slice(0, 3).map((item, i) => (
+                              <div key={i} className="flex items-start gap-2">
+                                <Check className="w-3.5 h-3.5 text-[#FF5E2B] shrink-0 mt-0.5" />
+                                <span className="leading-snug">{item}</span>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+
+                        <div className="pt-4 border-t border-white/10 flex items-center justify-between gap-2 text-xs">
+                          <button
+                            onClick={() => onNavigateService(service.id)}
+                            className="py-2.5 px-3.5 rounded-[5px] bg-white/[0.05] hover:bg-white/[0.1] border border-white/15 text-white font-semibold transition-colors flex items-center gap-1.5"
+                          >
+                            <span>Read Details</span>
+                            <ArrowRight className="w-3.5 h-3.5 text-[#FF7A00]" />
+                          </button>
+
+                          <button
+                            onClick={() => handleInquireService(service)}
+                            className="py-2.5 px-3.5 rounded-[5px] bg-[#FF5E2B] hover:bg-[#ff6e3d] text-white font-semibold transition-colors flex items-center gap-1.5"
+                          >
+                            <span>Consult</span>
+                            <ArrowUpRight className="w-3.5 h-3.5" />
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </section>
+            );
+          })}
         </div>
 
-        {/* Bottom Banner - 6px radius, zero shadow */}
-        <div className="relative rounded-[6px] bg-[#0A0D14] border border-white/10 p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 overflow-hidden">
-          {/* Subtle modern ambient spotlight */}
-          <div className="absolute top-0 right-0 w-[400px] h-[150px] bg-[radial-gradient(ellipse_at_top_right,rgba(255,94,43,0.08),transparent_70%)] pointer-events-none"></div>
-
-          <div className="relative z-10 space-y-1">
-            <div className="text-white font-bold text-lg font-heading">
-              Need a Custom Cross-Discipline Engineering Pod?
+        {/* Clean Consultation Banner */}
+        <div className="rounded-[8px] bg-[#0B0E17] border border-white/15 p-7 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div className="space-y-2 max-w-2xl">
+            <div className="text-xs font-bold text-[#FF7A00] uppercase tracking-wider">
+              Custom Partnerships
             </div>
-            <div className="text-slate-300 text-xs sm:text-sm font-normal">
-              We frequently assemble hybrid squads spanning AI, Cloud, and Frontend for complex enterprise initiatives.
-            </div>
+            <h2 className="text-xl sm:text-2xl font-black text-white font-heading">
+              Want Multiple Services Combined Under One Monthly or Project Plan?
+            </h2>
+            <p className="text-slate-300 text-xs sm:text-sm font-normal leading-relaxed">
+              Most partners combine software, automation, marketing, hosting, and ongoing support together—scoped specifically around their goals after a consultation.
+            </p>
           </div>
           <button
             onClick={onOpenContact}
-            className="relative z-10 px-6 py-3 rounded-[5px] bg-gradient-to-r from-[#FF5E2B] to-[#EA4C15] hover:opacity-90 text-white font-semibold text-xs uppercase tracking-wider shrink-0 transition-opacity flex items-center gap-2"
+            className="px-6 py-3.5 rounded-[6px] bg-[#FF5E2B] hover:bg-[#ff6e3d] text-white font-semibold text-xs tracking-wide shrink-0 transition-colors flex items-center gap-2"
           >
-            <span>Schedule Discovery Call</span>
+            <span>Book Discovery Consultation</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </button>
         </div>
