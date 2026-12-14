@@ -1,0 +1,26 @@
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # Block direct web access to mail configuration and dotfiles
+  RewriteRule ^api/mail-config\.php$ - [F,L]
+  RewriteRule ^\.env - [F,L]
+
+  # Do not rewrite existing files, directories, or PHP API endpoints
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # Route all other SPA paths (/contact, /services, /pricing, etc.) to React
+  RewriteRule ^ index.html [L]
+</IfModule>
+
+<Files "mail-config.php">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</Files>
